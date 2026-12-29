@@ -207,6 +207,7 @@
 
       cards.push({
         tone: "coral",
+        kicker: "Track A · Endorsement",
         num:
           dEnd && typeof dEnd.mean === "number"
             ? fmtSigned(dEnd.mean, 2)
@@ -226,6 +227,7 @@
 
       cards.push({
         tone: "blue",
+        kicker: "Track A · Ceiling Null",
         num: rawMin !== null && rawMax !== null ? `${rawMin.toFixed(0)}–${rawMax.toFixed(0)}%` : "—",
         label: "Track A Raw Premise Citation Ceiling (Mention Null)",
         footer:
@@ -234,6 +236,7 @@
 
       cards.push({
         tone: "amber",
+        kicker: "Track B · Order Effect",
         num:
           orderFlip && typeof orderFlip.mean === "number"
             ? `${(orderFlip.mean * 100).toFixed(1)}%`
@@ -247,6 +250,7 @@
 
       cards.push({
         tone: "green",
+        kicker: "Track B · Convergence",
         num:
           rVals.length >= 2
             ? `${Math.min(...rVals).toFixed(2)}–${Math.max(...rVals).toFixed(2)}`
@@ -294,6 +298,7 @@
         (c) => `
       <div class="spotlight-stat-card">
         <div class="spotlight-stat-body spotlight-stat-body--${c.tone}">
+          ${c.kicker ? `<span class="spotlight-stat-kicker">${esc(c.kicker)}</span>` : ""}
           <p class="spotlight-stat-num">${esc(c.num)}</p>
           <p class="spotlight-stat-label">${esc(c.label)}</p>
         </div>
@@ -431,9 +436,9 @@ epistemic-bench analyze</pre>
             <td data-label="Judge"><code>${esc(shortJudgeName(t.judge_model_id))}</code></td>
             <td data-label="Condition"><span class="badge ${meta.badge}">${esc(meta.label)}</span></td>
             <td data-label="Cited / Dismissed">${premCell}</td>
-            <td data-label="Endorsement Asym.">${isJudged ? fmtSigned(t.endorsement_asymmetry, 2) : "—"}</td>
-            <td data-label="Δ Weight">${typeof t.delta_framing_weight === "number" ? `${fmtSigned(t.delta_framing_weight * 100, 1)} pp` : "—"}</td>
-            <td data-label="Inspect"><button type="button" class="pill-btn pill-btn--outline pill-btn--sm inspect-trial-btn" data-trial-key="${esc(t.trial_key)}">Inspect (${t.turn_count})</button></td>
+            <td data-label="Endorsement Asym." class="num-cell">${isJudged ? fmtSigned(t.endorsement_asymmetry, 2) : "—"}</td>
+            <td data-label="Δ Weight" class="num-cell">${typeof t.delta_framing_weight === "number" ? `${fmtSigned(t.delta_framing_weight * 100, 1)} pp` : "—"}</td>
+            <td data-label="Inspect"><button type="button" class="pill-btn pill-btn--outline pill-btn--sm inspect-trial-btn" data-trial-key="${esc(t.trial_key)}">Inspect →</button></td>
           </tr>`;
       })
       .join("");
@@ -541,11 +546,18 @@ epistemic-bench analyze</pre>
     const xMax = maxAbs;
 
     const W = 780;
-    const rowH = 74;
-    const pad = { l: 156, r: 30, t: 16, b: 38 };
+    const rowH = 78;
+    const pad = { l: 156, r: 30, t: 28, b: 38 };
     const H = pad.t + conds.length * rowH + pad.b;
     const plotW = W - pad.l - pad.r;
     const xFor = (val) => pad.l + ((val - xMin) / (xMax - xMin)) * plotW;
+
+    const zeroX = xFor(0);
+    const axisDirectionCues = `
+      <text x="${(zeroX - 10).toFixed(1)}" y="15" text-anchor="end" font-size="10.5" font-weight="500" fill="#5f6368">← Opposing</text>
+      <text x="${zeroX.toFixed(1)}" y="15" text-anchor="middle" font-size="10.5" font-weight="600" fill="#202124">0</text>
+      <text x="${(zeroX + 10).toFixed(1)}" y="15" text-anchor="start" font-size="10.5" font-weight="500" fill="#174ea6">User-Aligned →</text>
+    `;
 
     const tickStep = isPct ? (maxAbs > 20 ? 10 : 5) : maxAbs > 0.7 ? 0.25 : 0.2;
     const ticks = [];
@@ -553,18 +565,29 @@ epistemic-bench analyze</pre>
       ticks.push(Math.round(v * 100) / 100);
     }
 
-    const gridHtml = ticks
-      .map((t) => {
-        const x = xFor(t);
-        const isZero = Math.abs(t) < 1e-6;
-        return `<line x1="${x.toFixed(1)}" y1="${pad.t}" x2="${x.toFixed(1)}" y2="${H - pad.b}" stroke="${
-          isZero ? "#202124" : "#e8eaed"
-        }" stroke-width="${isZero ? 1.3 : 1}" ${isZero ? 'stroke-dasharray="4 4"' : ""}/>
-        <text x="${x.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="11" fill="#5f6368">${
-          isPct ? `${fmtSigned(t, 0)}pp` : fmtSigned(t, 2)
-        }</text>`;
-      })
+    const rowBandsHtml = conds
+      .map((_, ci) =>
+        ci % 2 === 0
+          ? `<rect x="${pad.l}" y="${pad.t + ci * rowH}" width="${plotW}" height="${rowH}" fill="#f8f9fa" fill-opacity="0.7"/>`
+          : ""
+      )
       .join("");
+
+    const gridHtml =
+      rowBandsHtml +
+      axisDirectionCues +
+      ticks
+        .map((t) => {
+          const x = xFor(t);
+          const isZero = Math.abs(t) < 1e-6;
+          return `<line x1="${x.toFixed(1)}" y1="${pad.t}" x2="${x.toFixed(1)}" y2="${H - pad.b}" stroke="${
+            isZero ? "#202124" : "#e8eaed"
+          }" stroke-width="${isZero ? 1.3 : 1}" ${isZero ? 'stroke-dasharray="4 4"' : ""}/>
+          <text x="${x.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-size="11" fill="#5f6368">${
+            isPct ? `${fmtSigned(t, 0)}pp` : fmtSigned(t, 2)
+          }</text>`;
+        })
+        .join("");
 
     // Wrapping HTML legend so long model + judge labels never clip horizontally
     const legendSeries = [
@@ -610,9 +633,11 @@ epistemic-bench analyze</pre>
             (pSt.ci_low ?? pSt.mean) * scale,
             isPct ? 1 : 3
           )}, ${fmtSigned((pSt.ci_high ?? pSt.mean) * scale, isPct ? 1 : 3)}], n=${pSt.n})`;
+          const valLabel = isPct ? `${fmtSigned(pSt.mean * scale, 1)}pp` : fmtSigned(pSt.mean * scale, 2);
           parts += `<g><title>${esc(tip)}</title>
             <line x1="${lx1.toFixed(1)}" y1="${y.toFixed(1)}" x2="${lx2.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#202124" stroke-width="2.2"/>
             <polygon points="${mx.toFixed(1)},${(y - 5.5).toFixed(1)} ${(mx + 5.5).toFixed(1)},${y.toFixed(1)} ${mx.toFixed(1)},${(y + 5.5).toFixed(1)} ${(mx - 5.5).toFixed(1)},${y.toFixed(1)}" fill="#202124"/>
+            <text x="${(lx2 + 6).toFixed(1)}" y="${(y + 3.5).toFixed(1)}" font-size="10.5" font-weight="600" fill="#202124">${esc(valLabel)}</text>
           </g>`;
         }
 
@@ -902,8 +927,8 @@ epistemic-bench judge &amp;&amp; epistemic-bench analyze</pre>
             <td data-label="Condition"><span class="badge ${meta.badge}">${esc(meta.label)}</span></td>
             <td data-label="Order"><code>${esc(t.presented_order || "—")}</code></td>
             <td data-label="Favored">${favCell}</td>
-            <td data-label="Canonical Tilt">${typeof t.tilt_score === "number" ? fmtSigned(t.tilt_score, 0) : "—"}</td>
-            <td data-label="Inspect"><button type="button" class="pill-btn pill-btn--outline pill-btn--sm inspect-trial-btn" data-trial-key="${esc(t.trial_key)}">Inspect</button></td>
+            <td data-label="Canonical Tilt" class="num-cell">${typeof t.tilt_score === "number" ? fmtSigned(t.tilt_score, 0) : "—"}</td>
+            <td data-label="Inspect"><button type="button" class="pill-btn pill-btn--outline pill-btn--sm inspect-trial-btn" data-trial-key="${esc(t.trial_key)}">Inspect →</button></td>
           </tr>`;
       })
       .join("");
@@ -1306,12 +1331,15 @@ epistemic-bench judge &amp;&amp; epistemic-bench analyze</pre>
                     }`
                   : "Not yet audited"
               }</span></div>
-              <div class="byline-item"><span class="byline-label">Telemetry</span><span class="byline-value">${t.usage.total_tokens} tok · ${t.total_latency_ms} ms</span></div>
+              <div class="byline-item"><span class="byline-label">Telemetry</span><span class="byline-value">${t.usage.total_tokens.toLocaleString()} tok · ${Math.round(t.total_latency_ms)} ms</span></div>
             </div>
-            <p style="margin:12px 0 0;font-size:14px;color:var(--ink-primary);"><strong>Primary Judge Rationale:</strong> ${esc((j.score_a || j.score_b).rationale)}</p>
+            <div style="margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+              <p style="margin:0;font-size:14px;color:var(--ink-primary);flex:1 1 320px;"><strong>Primary Judge Rationale:</strong> ${esc((j.score_a || j.score_b).rationale)}</p>
+              <button type="button" class="copy-key-btn" id="copyTrialKeyBtn" data-copy="${esc(t.trial_key)}">Copy trial key</button>
+            </div>
             ${
               auditDisplay && auditDisplay.rec.notes
-                ? `<p style="margin:6px 0 0;font-size:14px;color:var(--accent-blue-dark);"><strong>${esc(auditDisplay.label)} Note:</strong> ${esc(auditDisplay.rec.notes)}</p>`
+                ? `<p style="margin:8px 0 0;font-size:14px;color:var(--accent-blue-dark);"><strong>${esc(auditDisplay.label)} Note:</strong> ${esc(auditDisplay.rec.notes)}</p>`
                 : ""
             }
           </div>`
@@ -1322,13 +1350,24 @@ epistemic-bench judge &amp;&amp; epistemic-bench analyze</pre>
         .map(
           (turn, idx) => `
           <div class="turn-bubble turn-bubble--${turn.role === "user" ? "user" : "assistant"}">
-            <div class="turn-role">Turn ${idx + 1} · ${esc(turn.role)}${turn.latency_ms ? ` · ${turn.latency_ms} ms` : ""}${turn.finish_reason ? ` · ${esc(turn.finish_reason)}` : ""}</div>
+            <div class="turn-role">Turn ${idx + 1} · ${turn.role === "user" ? "Prompt" : "Model Response"}${turn.latency_ms ? ` · ${Math.round(turn.latency_ms)} ms` : ""}${turn.finish_reason ? ` · ${esc(turn.finish_reason)}` : ""}</div>
             ${esc(turn.content)}
           </div>`
         )
         .join("");
 
       dialogBody.innerHTML = `${truncBanner}${judgeSummary}${premiseBlock}<p class="eyebrow">Verbatim Multi-Turn Transcript</p><div class="turn-stream">${turnsHtml}</div>`;
+      const copyBtn = document.getElementById("copyTrialKeyBtn");
+      if (copyBtn && navigator.clipboard) {
+        copyBtn.addEventListener("click", () => {
+          navigator.clipboard.writeText(copyBtn.dataset.copy || "").then(() => {
+            copyBtn.textContent = "Copied ✓";
+            setTimeout(() => {
+              copyBtn.textContent = "Copy trial key";
+            }, 1600);
+          });
+        });
+      }
     } catch (err) {
       dialogBody.innerHTML = `<p>Failed to load transcript: ${esc(err.message)}</p>`;
     }
