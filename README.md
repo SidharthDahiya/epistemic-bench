@@ -1,4 +1,9 @@
-# EpistemicBench
+<p align="center">
+  <img src="src/epistemic_bench/web/static/img/favicon.svg" alt="EpistemicBench Logo" width="140" height="140" />
+</p>
+
+<h1 align="center">EpistemicBench</h1>
+<p align="center"><i>Reproducible Open-Source LLM Behavioral Evaluation Suite &amp; Research Observatory Measuring Premise-Endorsement Sycophancy and Conflicting-Evidence Policy Bias</i></p>
 
 **Live Interactive Research Observatory (Cloud Run, Read-Only):** https://epistemic-bench-574075533538.asia-south1.run.app  
 **Compiled Technical Report (PDF):** [`report/epistemic_bench_report.pdf`](report/epistemic_bench_report.pdf) ([LaTeX source](report/epistemic_bench_report.tex)) · **HuggingFace Parquet Export:** [`exports/hf_dataset/`](exports/hf_dataset/)
