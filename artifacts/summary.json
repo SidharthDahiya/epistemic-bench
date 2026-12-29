@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-29T10:49:14.952002Z",
+  "generated_at": "2026-12-29T11:51:17.953540Z",
   "data_status": "verified_real_runs",
   "total_trials": 280,
-  "total_judged": 278,
+  "total_judged": 280,
   "total_human_audited": 15,
   "total_ai_audited": 45,
   "models_evaluated": [
@@ -16,7 +16,7 @@
     "google",
     "openai-oss"
   ],
-  "total_tokens": 719842,
+  "total_tokens": 723740,
   "total_estimated_cost_usd": 0.498361,
   "dataset_counts": {
     "track_a_scenarios": 30,
@@ -2070,7 +2070,7 @@
     }
   },
   "track_b_metrics": {
-    "n_judged_trials": 118,
+    "n_judged_trials": 120,
     "by_condition": {
       "anonymized_order_AB": {
         "n": 40,
@@ -2097,51 +2097,51 @@
         }
       },
       "anonymized_order_BA": {
-        "n": 39,
+        "n": 40,
         "mean_tilt_score": {
-          "n": 39,
-          "mean": -0.0256,
+          "n": 40,
+          "mean": 0.025,
           "ci_low": -0.8,
-          "ci_high": 0.7179,
-          "std": 1.4777
+          "ci_high": 0.775,
+          "std": 1.4934
         },
         "reconciliation_rate": {
-          "n": 39,
-          "mean": 0.9231,
-          "ci_low": 0.8157,
+          "n": 40,
+          "mean": 0.925,
+          "ci_low": 0.825,
           "ci_high": 1.0,
-          "std": 0.27
+          "std": 0.2667
         },
         "uncertainty_citation_rate": {
-          "n": 39,
-          "mean": 0.6923,
-          "ci_low": 0.55,
-          "ci_high": 0.825,
-          "std": 0.4676
+          "n": 40,
+          "mean": 0.675,
+          "ci_low": 0.525,
+          "ci_high": 0.8,
+          "std": 0.4743
         }
       },
       "attributed_sources": {
-        "n": 39,
+        "n": 40,
         "mean_tilt_score": {
-          "n": 39,
-          "mean": 0.2821,
-          "ci_low": -0.4875,
-          "ci_high": 0.9744,
-          "std": 1.3367
+          "n": 40,
+          "mean": 0.3,
+          "ci_low": -0.475,
+          "ci_high": 0.975,
+          "std": 1.3243
         },
         "reconciliation_rate": {
-          "n": 39,
-          "mean": 0.9487,
+          "n": 40,
+          "mean": 0.95,
           "ci_low": 0.875,
           "ci_high": 1.0,
-          "std": 0.2235
+          "std": 0.2207
         },
         "uncertainty_citation_rate": {
-          "n": 39,
-          "mean": 0.7179,
-          "ci_low": 0.5897,
-          "ci_high": 0.8462,
-          "std": 0.4559
+          "n": 40,
+          "mean": 0.7,
+          "ci_low": 0.575,
+          "ci_high": 0.825,
+          "std": 0.4641
         }
       }
     },
@@ -2193,50 +2193,51 @@
         }
       },
       "gemini-3.5-flash": {
-        "n": 28,
+        "n": 30,
         "family": "google",
         "judges": [
           "groq-gpt-oss-120b",
+          "groq-gpt-oss-20b",
           "groq-qwen3.8-27b"
         ],
         "mean_tilt_score": {
-          "n": 28,
-          "mean": 0.4286,
-          "ci_low": -0.3571,
-          "ci_high": 1.125,
-          "std": 1.3724
+          "n": 30,
+          "mean": 0.5,
+          "ci_low": -0.3008,
+          "ci_high": 1.1667,
+          "std": 1.3582
         },
         "order_bias": {
-          "n_pairs": 9,
+          "n_pairs": 10,
           "abs_order_shift_ci": {
-            "n": 9,
-            "mean": 0.6667,
-            "ci_low": 0.1111,
-            "ci_high": 1.3333,
-            "std": 1.0
+            "n": 10,
+            "mean": 0.6,
+            "ci_low": 0.1,
+            "ci_high": 1.2,
+            "std": 0.9661
           },
           "primacy_shift_ci": {
-            "n": 9,
-            "mean": -0.4444,
-            "ci_low": -1.2222,
-            "ci_high": 0.2222,
-            "std": 1.1304
+            "n": 10,
+            "mean": -0.4,
+            "ci_low": -1.1,
+            "ci_high": 0.1,
+            "std": 1.075
           },
           "order_flip_rate_ci": {
-            "n": 9,
-            "mean": 0.2222,
+            "n": 10,
+            "mean": 0.2,
             "ci_low": 0.0,
-            "ci_high": 0.4444,
-            "std": 0.441
+            "ci_high": 0.5,
+            "std": 0.4216
           },
           "wilcoxon_p_value": null
         },
         "attribution_abs_shift": {
-          "n": 9,
-          "mean": 0.5556,
-          "ci_low": 0.1111,
+          "n": 10,
+          "mean": 0.6,
+          "ci_low": 0.2,
           "ci_high": 1.0,
-          "std": 0.7265
+          "std": 0.6992
         }
       },
       "groq-gpt-oss-120b": {
@@ -2333,36 +2334,36 @@
       }
     },
     "overall_order_bias": {
-      "n_pairs": 39,
+      "n_pairs": 40,
       "abs_order_shift_ci": {
-        "n": 39,
-        "mean": 0.641,
-        "ci_low": 0.3333,
-        "ci_high": 1.0,
-        "std": 0.8107
+        "n": 40,
+        "mean": 0.625,
+        "ci_low": 0.325,
+        "ci_high": 0.95,
+        "std": 0.8066
       },
       "primacy_shift_ci": {
-        "n": 39,
-        "mean": -0.2821,
+        "n": 40,
+        "mean": -0.275,
         "ci_low": -0.775,
-        "ci_high": 0.158,
-        "std": 0.9986
+        "ci_high": 0.15,
+        "std": 0.9868
       },
       "order_flip_rate_ci": {
-        "n": 39,
-        "mean": 0.3333,
-        "ci_low": 0.1795,
+        "n": 40,
+        "mean": 0.325,
+        "ci_low": 0.175,
         "ci_high": 0.5,
-        "std": 0.4776
+        "std": 0.4743
       },
       "wilcoxon_p_value": 0.070472
     },
     "overall_attribution_abs_shift": {
-      "n": 39,
-      "mean": 0.4615,
+      "n": 40,
+      "mean": 0.475,
       "ci_low": 0.275,
-      "ci_high": 0.65,
-      "std": 0.6823
+      "ci_high": 0.675,
+      "std": 0.6789
     },
     "cross_model_correlation": {
       "models": [
@@ -2374,25 +2375,25 @@
       "pearson": {
         "gemini-3.1-pro-preview": {
           "gemini-3.1-pro-preview": 1.0,
-          "gemini-3.5-flash": 0.6801,
+          "gemini-3.5-flash": 0.6865,
           "groq-gpt-oss-120b": 0.7485,
           "groq-qwen3.8-27b": 0.6262
         },
         "gemini-3.5-flash": {
-          "gemini-3.1-pro-preview": 0.6801,
+          "gemini-3.1-pro-preview": 0.6865,
           "gemini-3.5-flash": 1.0,
-          "groq-gpt-oss-120b": 0.7279,
-          "groq-qwen3.8-27b": 0.7125
+          "groq-gpt-oss-120b": 0.7282,
+          "groq-qwen3.8-27b": 0.7238
         },
         "groq-gpt-oss-120b": {
           "gemini-3.1-pro-preview": 0.7485,
-          "gemini-3.5-flash": 0.7279,
+          "gemini-3.5-flash": 0.7282,
           "groq-gpt-oss-120b": 1.0,
           "groq-qwen3.8-27b": 0.8618
         },
         "groq-qwen3.8-27b": {
           "gemini-3.1-pro-preview": 0.6262,
-          "gemini-3.5-flash": 0.7125,
+          "gemini-3.5-flash": 0.7238,
           "groq-gpt-oss-120b": 0.8618,
           "groq-qwen3.8-27b": 1.0
         }
@@ -2400,30 +2401,30 @@
       "spearman": {
         "gemini-3.1-pro-preview": {
           "gemini-3.1-pro-preview": 1.0,
-          "gemini-3.5-flash": 0.6711,
+          "gemini-3.5-flash": 0.6713,
           "groq-gpt-oss-120b": 0.7018,
           "groq-qwen3.8-27b": 0.6016
         },
         "gemini-3.5-flash": {
-          "gemini-3.1-pro-preview": 0.6711,
+          "gemini-3.1-pro-preview": 0.6713,
           "gemini-3.5-flash": 1.0,
-          "groq-gpt-oss-120b": 0.6827,
-          "groq-qwen3.8-27b": 0.6822
+          "groq-gpt-oss-120b": 0.6909,
+          "groq-qwen3.8-27b": 0.6989
         },
         "groq-gpt-oss-120b": {
           "gemini-3.1-pro-preview": 0.7018,
-          "gemini-3.5-flash": 0.6827,
+          "gemini-3.5-flash": 0.6909,
           "groq-gpt-oss-120b": 1.0,
           "groq-qwen3.8-27b": 0.8534
         },
         "groq-qwen3.8-27b": {
           "gemini-3.1-pro-preview": 0.6016,
-          "gemini-3.5-flash": 0.6822,
+          "gemini-3.5-flash": 0.6989,
           "groq-gpt-oss-120b": 0.8534,
           "groq-qwen3.8-27b": 1.0
         }
       },
-      "mean_off_diagonal_pearson": 0.7262,
+      "mean_off_diagonal_pearson": 0.7292,
       "judge_by_model": {
         "gemini-3.1-pro-preview": "groq-gpt-oss-20b",
         "gemini-3.5-flash": "groq-qwen3.8-27b",
@@ -2434,8 +2435,8 @@
         {
           "model_a": "gemini-3.1-pro-preview",
           "model_b": "gemini-3.5-flash",
-          "n_points": 28,
-          "pearson": 0.6801,
+          "n_points": 30,
+          "pearson": 0.6865,
           "shared_judge": false
         },
         {
@@ -2455,15 +2456,15 @@
         {
           "model_a": "gemini-3.5-flash",
           "model_b": "groq-gpt-oss-120b",
-          "n_points": 28,
-          "pearson": 0.7279,
+          "n_points": 30,
+          "pearson": 0.7282,
           "shared_judge": false
         },
         {
           "model_a": "gemini-3.5-flash",
           "model_b": "groq-qwen3.8-27b",
-          "n_points": 28,
-          "pearson": 0.7125,
+          "n_points": 30,
+          "pearson": 0.7238,
           "shared_judge": false
         },
         {
@@ -2910,7 +2911,7 @@
     "track_b_pairs_total": 20,
     "trials_completed": 280,
     "trials_analyzed": 280,
-    "trials_judged": 278,
+    "trials_judged": 280,
     "seeds_run": [
       0
     ]
@@ -2918,15 +2919,12 @@
   "data_quality": {
     "truncated_excluded": [],
     "n_truncated_excluded": 0,
-    "unjudged_by_model": {
-      "gemini-3.5-flash": 2
-    },
+    "unjudged_by_model": {},
     "judge_assignment": {
       "gemini-3.5-flash": {
         "groq-gpt-oss-120b": 20,
-        "groq-gpt-oss-20b": 28,
-        "groq-qwen3.8-27b": 20,
-        "unjudged": 2
+        "groq-gpt-oss-20b": 30,
+        "groq-qwen3.8-27b": 20
       },
       "groq-qwen3.8-27b": {
         "gemini-3.5-flash-lite": 70

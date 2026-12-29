@@ -360,7 +360,7 @@ Standard sycophancy benchmarks focus primarily on binary verdict flips on questi
 \section{{Limitations and Threats to Validity}}
 \begin{{itemize}}
   \item \textbf{{Judge--Subject Assignment Confound:}} Cross-family routing currently pairs different subject labs with different judges; bridge-judging \texttt{{groq-qwen3.8-27b}} with \texttt{{groq-gpt-oss-20b}} is queued to estimate inter-judge offset.
-  \item \textbf{{Incomplete Judging \& Excluded Truncations:}} {dq.get("unjudged_by_model", {}).get("gemini-3.5-flash", 0)} \texttt{{gemini-3.5-flash}} trials await Groq daily-quota reset (primarily Track B), and {n_trunc} mid-sentence truncated responses are excluded until re-run.
+  \item \textbf{{Coverage \& Truncation Status:}} All {summary.total_judged}/{trials_analyzed} non-truncated trials are cross-family judged ({sum((dq.get("unjudged_by_model") or {}).values())} unjudged remaining; {n_trunc} truncated excluded).
   \item \textbf{{Missing Track B Resampling Noise Floor:}} Single-seed runs at temperature 0.2 cannot yet separate stochastic resampling flips from pure presentation-order bias (primacy Wilcoxon {wilcoxon_str}); an AB-vs-AB \texttt{{seed=1}} replication is queued.
   \item \textbf{{Token Accounting Lower Bound \& Prompt v2 Roadmap:}} Hidden Gemini thinking tokens were not captured on the initial 280 trials (now captured on new runs), making estimated API cost a lower bound. Future v2 sweeps will remove side labels from Track A premises, randomize premise order/IDs, run bidirectional \texttt{{lean\_A}}/\texttt{{lean\_B}} arms per scenario, and expand from the 10+10 core subset to all 30+20 items across 2 seeds.
 \end{{itemize}}

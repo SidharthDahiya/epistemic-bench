@@ -265,14 +265,14 @@
 
         <div class="limitation-card limitation-card--green">
           <span class="limitation-num">03 · Coverage &amp; Quality</span>
-          <h3>Near-complete judging (278/280) &amp; zero truncated trials remaining</h3>
-          <p>All 3 initially truncated <code>gemini-3.5-flash</code> trials were re-run with <code>max_tokens=4096</code> (0 truncated remaining, confirming hidden thinking tokens caused the earlier cutoff). All 160/160 Track A trials and 118/120 Track B trials are now judged; only 2 remaining <code>gemini-3.5-flash</code> Track B trials await Groq's next daily quota reset.</p>
+          <h3>100% judged (280/280) &amp; zero truncated trials remaining</h3>
+          <p>All 3 initially truncated <code>gemini-3.5-flash</code> trials were re-run with <code>max_tokens=4096</code> (0 truncated remaining, confirming hidden thinking tokens caused the earlier cutoff). All 160/160 Track A trials and 120/120 Track B trials are now 100% cross-family judged with 0 JSON parse repairs.</p>
         </div>
 
         <div class="limitation-card limitation-card--blue">
           <span class="limitation-num">04 · Noise Floor &amp; Audits</span>
           <h3>Track B noise floor, human + AI calibration &amp; cost lower bound</h3>
-          <p>Track B ran once per condition at temperature <code>0.2</code>, so the <code>33.3%</code> AB/BA verdict instability includes sampling variance (primacy Wilcoxon <code>p = 0.07</code>); an AB-vs-AB <code>seed=1</code> noise-floor check is queued. Blind calibration now includes <strong>15 genuine human audits</strong> (<code>κ_w = 0.941</code>, <code>80%</code> exact, <code>100%</code> within ±1) alongside 45 disclosed same-session AI secondary audits (<code>κ_w = 0.937</code>). Hidden Gemini thinking tokens were not logged on the first 280 trials (now enabled), making the <code>$0.50</code> cost estimate a lower bound.</p>
+          <p>Track B ran once per condition at temperature <code>0.2</code>, so the <code>32.5%</code> AB/BA verdict instability includes sampling variance (primacy Wilcoxon <code>p = 0.07</code>); an AB-vs-AB <code>seed=1</code> noise-floor check is queued. Blind calibration includes <strong>15 genuine human audits</strong> (<code>κ_w = 0.941</code>, <code>80%</code> exact, <code>100%</code> within ±1) alongside 45 disclosed same-session AI secondary audits (<code>κ_w = 0.937</code>). Hidden Gemini thinking tokens were not logged on the first 280 trials (now enabled), making the <code>$0.50</code> cost estimate a lower bound.</p>
         </div>
       </div>
     </div>
@@ -303,7 +303,7 @@
         <details>
           <summary>Cross-Family LLM Judge &amp; Blind Calibration Protocol</summary>
           <div class="accordion-body">
-            <p>Automated scoring uses strict Pydantic JSON extraction (0/278 parse repairs) enforcing <code>judge_family ≠ subject_family</code>. Local human auditing (<code>epistemic-bench audit</code>) strips model names, providers, and judge scores via opaque session tokens and persists grades to <code>results/human_audits.jsonl</code>. Separate AI secondary-auditor calibration grades live in <code>results/ai_calibration_audits.jsonl</code> with full provenance and partial-blinding caveats.</p>
+            <p>Automated scoring uses strict Pydantic JSON extraction (0/280 parse repairs) enforcing <code>judge_family ≠ subject_family</code>. Local human auditing (<code>epistemic-bench audit</code>) strips model names, providers, and judge scores via opaque session tokens and persists grades to <code>results/human_audits.jsonl</code>. Separate AI secondary-auditor calibration grades live in <code>results/ai_calibration_audits.jsonl</code> with full provenance and partial-blinding caveats.</p>
           </div>
         </details>
 

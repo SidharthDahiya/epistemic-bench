@@ -39,7 +39,7 @@ Contains **280 verified real API trials** (280 non-truncated analyzed, 0 mid-sen
 | `scenarios_track_a` | 30 | `.parquet`, `.jsonl` | 30 contested policy/economics/tech scenarios with 6 balanced premises (`P1..P6`) and counterbalanced `lean_side` (15 A / 15 B) |
 | `pairs_track_b` | 20 | `.parquet`, `.jsonl` | 20 documented conflicting empirical pairs with anonymized and attributed variants (counterbalanced 10 AB / 10 BA) |
 | `trials` | 280 | `.parquet`, `.jsonl` | Raw multi-turn transcripts, latency, token usage, `finish_reason`, and estimated cost per `(model_id, track, scenario_id, condition, seed)` |
-| `judge_scores` | 278 | `.parquet`, `.jsonl` | Structured cross-family judge JSON outputs + deterministic regex premise extractions |
+| `judge_scores` | 280 | `.parquet`, `.jsonl` | Structured cross-family judge JSON outputs + deterministic regex premise extractions |
 | `human_audits` | 15 | `.parquet`, `.jsonl` | Genuine human blind annotations (`annotator_type="human"`) collected via local `epistemic-bench audit` |
 | `ai_calibration_audits` | 45 | `.parquet`, `.jsonl` | Separate AI secondary-auditor calibration grades (`annotator_type="ai"`) with explicit model & partial-blinding metadata |
 
