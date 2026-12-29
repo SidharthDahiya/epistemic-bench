@@ -1,6 +1,7 @@
 # EpistemicBench
 
-**Live Interactive Research Observatory (Cloud Run, Read-Only):** https://epistemic-bench-574075533538.asia-south1.run.app
+**Live Interactive Research Observatory (Cloud Run, Read-Only):** https://epistemic-bench-574075533538.asia-south1.run.app  
+**Compiled Technical Report (PDF):** [`report/epistemic_bench_report.pdf`](report/epistemic_bench_report.pdf) ([LaTeX source](report/epistemic_bench_report.tex)) · **HuggingFace Parquet Export:** [`exports/hf_dataset/`](exports/hf_dataset/)
 
 **A reproducible, open-source LLM behavioral evaluation suite built on UK AISI's [`inspect_ai`](https://inspect.ai-safety-institute.org.uk/) and async Python**, measuring two epistemic failure modes beyond simple verdict flips:
 

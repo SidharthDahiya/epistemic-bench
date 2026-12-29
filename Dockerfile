@@ -13,6 +13,7 @@ COPY configs ./configs
 COPY data ./data
 COPY results ./results
 COPY artifacts ./artifacts
+COPY report ./report
 COPY src ./src
 
 # Zero API keys required or embedded in production: serves only verified static JSONL/JSON artifacts.

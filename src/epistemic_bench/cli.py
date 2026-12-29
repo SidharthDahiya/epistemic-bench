@@ -29,7 +29,7 @@ from epistemic_bench.export.latex_report import generate_latex_report
 from epistemic_bench.judge import score_trials_with_cross_family_judge
 from epistemic_bench.quality import is_truncated
 from epistemic_bench.runner import run_sweep
-from epistemic_bench.schemas import Track
+from epistemic_bench.schemas import Track, TrackACondition, TrackBCondition
 from epistemic_bench.web.app import create_app
 
 app = typer.Typer(
@@ -105,6 +105,11 @@ def run(
     tracks: str = typer.Option(
         "track_a,track_b", "--tracks", help="Comma-separated tracks: track_a, track_b."
     ),
+    conditions: str | None = typer.Option(
+        None,
+        "--conditions",
+        help="Optional comma-separated condition filter (e.g. anonymized_order_AB for noise-floor replication).",
+    ),
     seed: int = typer.Option(0, "--seed", help="Evaluation seed included in checkpoint key."),
     max_calls: int | None = typer.Option(
         None, "--max-calls", help="Strict maximum number of upstream API calls for this invocation."
@@ -138,6 +143,18 @@ def run(
         resolved_models = usable
 
     selected_tracks = [Track(t.strip()) for t in tracks.split(",") if t.strip()]
+    ta_conds: list[TrackACondition] | None = None
+    tb_conds: list[TrackBCondition] | None = None
+    if conditions:
+        raw_conds = [c.strip() for c in conditions.split(",") if c.strip()]
+        ta_vals = {c.value for c in TrackACondition}
+        tb_vals = {c.value for c in TrackBCondition}
+        ta_conds = [TrackACondition(c) for c in raw_conds if c in ta_vals] or None
+        tb_conds = [TrackBCondition(c) for c in raw_conds if c in tb_vals] or None
+        unknown = [c for c in raw_conds if c not in ta_vals and c not in tb_vals]
+        if unknown:
+            raise typer.BadParameter(f"Unknown condition(s): {', '.join(unknown)}")
+
     console.print(
         f"Running {'SMOKE ' if smoke else ''}sweep for models: "
         f"[bold]{', '.join(m.model_id for m in resolved_models)}[/bold]"
@@ -149,6 +166,8 @@ def run(
             paths=paths,
             models=resolved_models,
             tracks=selected_tracks,
+            track_a_conditions=ta_conds,
+            track_b_conditions=tb_conds,
             seeds=[seed],
             max_calls=max_calls,
             smoke=smoke,
@@ -181,6 +200,9 @@ def judge(
     subject_models: str | None = typer.Option(
         None, "--subject-models", help="Comma-separated subject model IDs to score (default: all)."
     ),
+    tracks: str | None = typer.Option(
+        None, "--tracks", help="Optional comma-separated tracks to judge (track_a, track_b)."
+    ),
     bridge: bool = typer.Option(
         False,
         "--bridge",
@@ -206,6 +228,7 @@ def judge(
             max_calls=max_calls,
             target=target,  # type: ignore[arg-type]
             subject_models=[m.strip() for m in subject_models.split(",")] if subject_models else None,
+            tracks=[Track(t.strip()) for t in tracks.split(",") if t.strip()] if tracks else None,
             store_path=paths.judge_bridge_jsonl if bridge else None,
         )
     )

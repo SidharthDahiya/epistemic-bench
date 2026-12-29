@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T11:51:17.953540Z",
+  "generated_at": "2026-12-29T12:27:48.686711Z",
   "data_status": "verified_real_runs",
   "total_trials": 280,
   "total_judged": 280,
@@ -2475,6 +2475,12 @@
           "shared_judge": true
         }
       ]
+    },
+    "bridge_judge_agreement": {
+      "n_matched": 0
+    },
+    "resampling_noise_floor": {
+      "n_pairs": 0
     }
   },
   "regression_results": {
@@ -2948,6 +2954,8 @@
     "fig3_track_b_order_attribution.png",
     "fig3_track_b_order_attribution.svg",
     "fig4_human_vs_judge.png",
-    "fig4_human_vs_judge.svg"
+    "fig4_human_vs_judge.svg",
+    "fig4_ai_auditor_vs_judge.png",
+    "fig4_ai_auditor_vs_judge.svg"
   ]
 }

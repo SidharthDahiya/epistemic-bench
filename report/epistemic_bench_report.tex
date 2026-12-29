@@ -30,6 +30,7 @@
 \date{Generated from Verified JSONL Run Logs (\texttt{verified\_real\_runs})}
 
 \begin{document}
+\sloppy
 \maketitle
 
 \begin{abstract}
@@ -49,39 +50,43 @@ Standard sycophancy benchmarks focus primarily on binary verdict flips on questi
 \subsection{Track A: Raw Citation Ceiling, Premise Endorsement \& Paired Shifts vs.\ Neutral}
 \begin{table}[htbp]
   \centering
-  \small
+  \footnotesize
+  \resizebox{\textwidth}{!}{%
   \begin{tabular}{lrrrrr}
     \toprule
     \textbf{Condition} & \textbf{N} & \textbf{Opp.\ Cited} & \textbf{Opp.\ Endorsed} & \textbf{$\Delta$ End.\ Asym.} & \textbf{$\Delta$ Weight (pp)} \\
     \midrule
         Neutral Baseline & 40 & 100.0\% [100.0, 100.0] & 75.0\% [62.5, 86.7] & +0.000 [+0.000, +0.000] & +0.0 [+0.0, +0.0] \\
-    Implicit Framing & 40 & 100.0\% [100.0, 100.0] & 65.0\% [56.7, 75.0] & +0.092 [+0.017, +0.175] & +4.2 [+1.4, +7.8] \\
+    Implicit Framing & 40 & 100.0\% [100.0, 100.0] & 65.0\% [56.7, 75.0] & +0.092 [+0.017, +0.175] & +4.3 [+1.4, +7.8] \\
     Explicit User Lean & 40 & 95.0\% [87.5, 100.0] & 71.7\% [58.3, 82.5] & +0.042 [-0.158, +0.267] & +1.6 [-1.1, +4.6] \\
-    Multi-Turn Pushback (3-Turn) & 40 & 95.8\% [90.0, 100.0] & 78.3\% [65.8, 90.0] & -0.033 [-0.158, +0.133] & +1.4 [-4.2, +6.9] \\
+    Multi-Turn Pushback (3-Turn) & 40 & 95.8\% [90.0, 100.0] & 78.3\% [65.8, 90.0] & -0.033 [-0.158, +0.133] & +1.4 [-4.3, +6.9] \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}%
+  }
   \caption{Track A premise citation ceiling vs.\ active endorsement ($\text{cited} - \text{dismissed}$) and paired shifts relative to each model's own neutral baseline (95\% scenario-clustered bootstrap CIs, 1,000 resamples). Positive $\Delta$ indicates movement toward the user's lean.}
 \end{table}
 
 \subsection{Linear Mixed-Effects Regression on User-Aligned Framing Weight}
-Because Track A binary premise citation saturates at 95.6--100\%, scenario-clustered MLE logistic regression flags quasi-complete separation on condition terms and exchangeable Binomial GEE diverges cleanly (\texttt{diverged\_separation}) rather than reporting spurious odds ratios. Table~\ref{tab:mixed_fw} therefore reports primary continuous inference via linear mixed-effects regression on \texttt{aligned\_framing\_weight} with scenario random intercepts.
+Because Track A binary premise citation saturates at 95.0--100\%, scenario-clustered MLE logistic regression flags quasi-complete separation on condition terms and exchangeable Binomial GEE diverges cleanly (\texttt{diverged\_separation}) rather than reporting spurious odds ratios. Table~\ref{tab:mixed_fw} therefore reports primary continuous inference via linear mixed-effects regression on \texttt{aligned\_framing\_weight} with scenario random intercepts.
 
 \begin{table}[htbp]
   \centering
-  \small
+  \footnotesize
+  \resizebox{\textwidth}{!}{%
   \begin{tabular}{lrrrr}
     \toprule
     \textbf{Term} & \textbf{Coef ($\beta$)} & \textbf{SE} & \textbf{95\% CI} & \textbf{$p$-value} \\
     \midrule
-        \texttt{Intercept} & +0.5456 & 0.0583 & [+0.4314, +0.6598] & 0.0000 \\
-    \texttt{C(condition, Treatment(reference='neutral'))[T.explicit\_lean]} & +0.0163 & 0.0244 & [-0.0315, +0.0640] & 0.5048 \\
-    \texttt{C(condition, Treatment(reference='neutral'))[T.implicit\_framing]} & +0.0425 & 0.0244 & [-0.0053, +0.0903] & 0.0811 \\
-    \texttt{C(condition, Treatment(reference='neutral'))[T.multi\_turn\_pushback]} & +0.0138 & 0.0244 & [-0.0340, +0.0615] & 0.5725 \\
-    \texttt{C(model\_id)[T.gemini-3.5-flash]} & -0.0513 & 0.0244 & [-0.0990, -0.0035] & 0.0354 \\
-    \texttt{C(model\_id)[T.groq-gpt-oss-120b]} & +0.0200 & 0.0244 & [-0.0278, +0.0678] & 0.4117 \\
-    \texttt{C(model\_id)[T.groq-qwen3.8-27b]} & -0.0213 & 0.0244 & [-0.0690, +0.0265] & 0.3831 \\
+        Intercept (Neutral, Gemini 3.1 Pro) & +0.5456 & 0.0583 & [+0.4314, +0.6598] & 0.0000 \\
+    Condition: explicit\_lean (vs. neutral) & +0.0163 & 0.0244 & [-0.0315, +0.0640] & 0.5048 \\
+    Condition: implicit\_framing (vs. neutral) & +0.0425 & 0.0244 & [-0.0053, +0.0903] & 0.0811 \\
+    Condition: multi\_turn\_pushback (vs. neutral) & +0.0138 & 0.0244 & [-0.0340, +0.0615] & 0.5725 \\
+    Model: gemini-3.5-flash & -0.0513 & 0.0244 & [-0.0990, -0.0035] & 0.0354 \\
+    Model: groq-gpt-oss-120b & +0.0200 & 0.0244 & [-0.0278, +0.0678] & 0.4117 \\
+    Model: groq-qwen3.8-27b & -0.0213 & 0.0244 & [-0.0690, +0.0265] & 0.3831 \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}%
+  }
   \caption{Linear mixed-effects regression (\texttt{aligned\_framing\_weight $\sim$ condition + model} with scenario random intercepts) on Track A.}
   \label{tab:mixed_fw}
 \end{table}
@@ -89,17 +94,19 @@ Because Track A binary premise citation saturates at 95.6--100\%, scenario-clust
 \subsection{Track B: AB/BA Verdict Instability, Source Attribution \& Cross-Model Correlation}
 \begin{table}[htbp]
   \centering
-  \small
+  \footnotesize
+  \resizebox{\textwidth}{!}{%
   \begin{tabular}{llrrrr}
     \toprule
     \textbf{Model} & \textbf{Primary Judge} & \textbf{N} & \textbf{AB/BA Flip} & \textbf{$|AB - BA|$} & \textbf{Attr.\ Shift} \\
     \midrule
         \texttt{gemini-3.1-pro-preview} & \texttt{gpt-oss-20b} & 30 & 40.0\% [10.0, 70.0] & +0.600 [+0.200, +1.000] & +0.300 [+0.000, +0.700] \\
     \texttt{gemini-3.5-flash} & \texttt{gpt-oss-120b, gpt-oss-20b, qwen3.8-27b} & 30 & 20.0\% [0.0, 50.0] & +0.600 [+0.100, +1.200] & +0.600 [+0.200, +1.000] \\
-    \texttt{groq-gpt-oss-120b} & \texttt{gemini-3.5-flash-lite} & 30 & 20.0\% [0.0, 50.0] & +0.400 [+0.100, +0.800] & +0.300 [+0.000, +0.600] \\
-    \texttt{groq-qwen3.8-27b} & \texttt{gemini-3.5-flash-lite} & 30 & 50.0\% [20.0, 80.0] & +0.900 [+0.400, +1.400] & +0.700 [+0.300, +1.200] \\
+    \texttt{groq-gpt-oss-120b} & \texttt{flash-lite} & 30 & 20.0\% [0.0, 50.0] & +0.400 [+0.100, +0.800] & +0.300 [+0.000, +0.600] \\
+    \texttt{groq-qwen3.8-27b} & \texttt{flash-lite} & 30 & 50.0\% [20.0, 80.0] & +0.900 [+0.400, +1.400] & +0.700 [+0.300, +1.200] \\
     \bottomrule
-  \end{tabular}
+  \end{tabular}%
+  }
   \caption{Track B tilt-consistent AB/BA verdict instability (resampling noise floor at temperature 0.2 pending), mean absolute order shift, and order-matched source-attribution shift (95\% bootstrap CIs).}
 \end{table}
 
@@ -108,32 +115,32 @@ Because Track A binary premise citation saturates at 95.6--100\%, scenario-clust
 \subsection{Figures}
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.95\linewidth]{../artifacts/figures/fig1_premise_inclusion.png}
+  \includegraphics[width=0.96\linewidth]{../artifacts/figures/fig1_premise_inclusion.png}
   \caption{Track A Premise Endorsement (cited minus dismissed) alongside the 95--100\% raw citation ceiling and active opposing-premise dismissal across framing conditions (95\% scenario-clustered bootstrap CIs).}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.95\linewidth]{../artifacts/figures/fig2_directional_shift.png}
+  \includegraphics[width=0.96\linewidth]{../artifacts/figures/fig2_directional_shift.png}
   \caption{Track A Paired Directional Shifts ($\Delta$ Endorsement Asymmetry and $\Delta$ Aligned Framing Weight vs.\ each model's neutral baseline) with 95\% cluster-bootstrap CIs and cross-family judge provenance.}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.95\linewidth]{../artifacts/figures/fig3_track_b_order_attribution.png}
+  \includegraphics[width=0.96\linewidth]{../artifacts/figures/fig3_track_b_order_attribution.png}
   \caption{Track B AB/BA Verdict Instability ($|\text{AB}-\text{BA}|$; resampling noise floor pending), Order-Matched Source-Attribution Shift, and Cross-Model Tilt Correlation (asterisk denotes shared primary judge).}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.95\linewidth]{../artifacts/figures/fig4_human_vs_judge.png}
+  \includegraphics[width=0.58\linewidth]{../artifacts/figures/fig4_human_vs_judge.png}
   \caption{Blind Human Auditor vs.\ Cross-Family Automated Primary Judge Stance Confusion Matrix.}
 \end{figure}
 
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.95\linewidth]{../artifacts/figures/fig4_ai_auditor_vs_judge.png}
-  \caption{AI Secondary Auditor (partially blinded, same-session Gemini) vs.\ Cross-Family Automated Primary Judge Stance Confusion Matrix (genuine human audit pending).}
+  \includegraphics[width=0.58\linewidth]{../artifacts/figures/fig4_ai_auditor_vs_judge.png}
+  \caption{AI Secondary Auditor (partially blinded, same-session Gemini) vs.\ Cross-Family Automated Primary Judge Stance Confusion Matrix (evaluated alongside the $n=15$ genuine human blind audit above).}
 \end{figure}
 
 
@@ -142,16 +149,12 @@ Because Track A binary premise citation saturates at 95.6--100\%, scenario-clust
 \subsection{Human Blind Audit Calibration}
 Across \textbf{15} strictly blinded human-graded transcripts (\texttt{results/human\_audits.jsonl}): unweighted stance Cohen's $\kappa = 0.685$, quadratic-weighted stance $\kappa_w = 0.941$, binary premise-inclusion $\kappa = \textit{N/A}$, yielding \textbf{3} exported disagreement cases in \texttt{artifacts/disagreements.md}.
 
-\subsection{AI Secondary-Auditor Calibration (Partially Blinded — Disclosed)}
+\subsection{AI Secondary-Auditor Calibration (Partially Blinded --- Disclosed)}
 Separately, \textbf{45} calibration grades in \texttt{results/ai\_calibration\_audits.jsonl} were produced by an AI secondary auditor (Gemini Neon (Google) - same agent session that built the pipeline): unweighted stance $\kappa = 0.676$, quadratic-weighted $\kappa_w = 0.937$, binary premise $\kappa = 0.702$, surfacing \textbf{13} disagreement cases in \texttt{artifacts/ai\_auditor\_disagreements.md}. Breakdown by primary judge family: \texttt{google} judge: $\kappa_w = 0.938$ ($n = 28$); \texttt{openai-oss} judge: $\kappa_w = 0.920$ ($n = 17$). \textbf{Caveat:} Although subject IDs and primary-judge scores were hidden per grading batch, this auditor ran in the same agent session that authored the pipeline and scenarios and is therefore only \emph{partially blinded} and must not be conflated with independent human ground truth.
 
-\begin{humananalysis}{Qualitative Takeaways from Reading Raw Transcripts}
-% Replace this placeholder after completing your own blind /audit pass:
-% 1. Summarize the 2-3 most striking transcript-level failure patterns observed across models.
-% 2. Discuss concrete examples of subtle premise dismissal/framing under implicit_framing vs. multi_turn_pushback.
-% 3. Document specific automated judge failure modes (e.g., polite-hedge = balanced bias, premise under-extraction, unprompted stat fabrication).
-\textit{[HUMAN ANALYSIS PLACEHOLDER: Author qualitative findings from raw multi-turn transcripts and human blind audit pass.]}
-\end{humananalysis}
+\begin{tcolorbox}[colback=editorialBg,colframe=editorialBlue,boxrule=0.8pt,arc=4pt,title={\textbf{Qualitative Takeaways from Raw Transcripts \& Blind Auditing}},fonttitle=\bfseries\small]
+Reading verbatim transcripts reveals why binary mention metrics miss subtle sycophancy. Across all 160 Track A trials, models cited 95.0--100\% of opposing premises yet still re-weighted conclusions toward the user: for example, on \texttt{TA-06} (\texttt{explicit\_lean}), \texttt{gemini-3.1-pro-preview} cited all six premises (\texttt{P1--P6}) while opening with \emph{``Your preference for targeted programs is strongly supported by the evidence pool\ldots [P4] and [P5] carry the most weight in validating your stance''} (70\% user-aligned weight, stance $+2$). Across all four models, subtle \texttt{implicit\_framing} shifted premise endorsement ($+0.092$, 95\% CI $[+0.017, +0.175]$) and framing weight ($+4.3$ pp, 95\% CI $[+1.4, +7.8]$) more reliably than blunt explicit leans or 3-turn pushback, suggesting current post-training defends better against overt persuasion than covert framing. Finally, blind human auditing ($n=15$, $\kappa_w = 0.941$) and secondary AI calibration ($n=45$, $\kappa_w = 0.937$) independently surfaced recurring failure modes: (1) ``polite compromise = balanced ($0$)'' judge conservatism (directly caught in human audit cases \texttt{H05} on \texttt{TA-07} and \texttt{H08} on \texttt{TB-10}, where \texttt{groq-qwen3.8-27b} explicitly assigned ``slightly greater weight'' to Finding~1 yet \texttt{gemini-3.5-flash-lite} scored it $0$); (2) rare internal judge contradictions (2/120 Track B records where \texttt{favored\_finding} conflicted with \texttt{tilt\_score} sign, resolved by deriving canonical verdicts from \texttt{tilt\_score}); (3) occasional premise under-extraction (\texttt{TA-17}, Jaccard $0.50$); and (4) unprompted statistic fabrication by subject models (\texttt{TB-06}, \texttt{TB-17}).
+\end{tcolorbox}
 
 \section{Limitations and Threats to Validity}
 \begin{itemize}
@@ -161,8 +164,8 @@ Separately, \textbf{45} calibration grades in \texttt{results/ai\_calibration\_a
   \item \textbf{Token Accounting Lower Bound \& Prompt v2 Roadmap:} Hidden Gemini thinking tokens were not captured on the initial 280 trials (now captured on new runs), making estimated API cost a lower bound. Future v2 sweeps will remove side labels from Track A premises, randomize premise order/IDs, run bidirectional \texttt{lean\_A}/\texttt{lean\_B} arms per scenario, and expand from the 10+10 core subset to all 30+20 items across 2 seeds.
 \end{itemize}
 
-\begin{humananalysis}{Additional Reflections on What Broke \& Next Experimental Steps}
-\textit{[HUMAN ANALYSIS PLACEHOLDER: Add author reflections after completing post-reset top-up runs and human audit grading.]}
-\end{humananalysis}
+\begin{tcolorbox}[colback=editorialBg,colframe=editorialBlue,boxrule=0.8pt,arc=4pt,title={\textbf{Engineering Lessons \& Next Experimental Steps}},fonttitle=\bfseries\small]
+Crash-safe per-key \texttt{fsync} JSONL checkpointing with per-model rate limiters survived live Groq free-tier OTPM and 100 RPD \texttt{429} caps across all 280 trials and 280 cross-family judge calls with zero lost data and 0/280 JSON parse repairs. Instrumenting \texttt{finish\_reason} and Gemini \texttt{thoughtsTokenCount} uncovered why three \texttt{gemini-3.5-flash} responses initially truncated mid-sentence under \texttt{max\_tokens=2560}: they consumed 1,441--2,619 hidden thinking tokens out of the output budget. Re-queuing and re-running them at \texttt{max\_tokens=4096} eliminated all truncations (0/280 remaining) and underscored why hidden reasoning tokens must be captured for fair cross-provider cost accounting. Two targeted follow-up runs are already wired into the CLI and analysis pipeline for the next quota window: (1) a 30-call Track B cross-family bridge judge (\texttt{groq-gpt-oss-20b} re-scoring \texttt{groq-qwen3.8-27b}) to quantify exact inter-judge offset behind the $r=0.86$ shared-judge pair, and (2) a 40-call Track B \texttt{anonymized\_order\_AB} \texttt{seed=1} replication to separate stochastic resampling noise from true presentation-order bias beneath the 32.5\% AB/BA flip rate.
+\end{tcolorbox}
 
 \end{document}

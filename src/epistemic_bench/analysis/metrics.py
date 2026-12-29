@@ -360,6 +360,98 @@ def compute_pushback_within_trial(
     return out
 
 
+def compute_bridge_judge_agreement(
+    primary_judges: dict[str, JudgeRecord],
+    bridge_judges: dict[str, JudgeRecord],
+) -> dict[str, Any]:
+    """Compare a secondary bridge judge against primary cross-family judges on identical trials."""
+    primary_scores: list[int] = []
+    bridge_scores: list[int] = []
+    primary_models: set[str] = set()
+    bridge_models: set[str] = set()
+    subject_models: set[str] = set()
+
+    for key, bj in bridge_judges.items():
+        pj = primary_judges.get(key)
+        if pj is None or pj.track != bj.track:
+            continue
+        if bj.track == Track.TRACK_B and pj.score_b and bj.score_b:
+            p_val, b_val = pj.score_b.tilt_score, bj.score_b.tilt_score
+        elif bj.track == Track.TRACK_A and pj.score_a and bj.score_a:
+            p_val, b_val = pj.score_a.stance_score, bj.score_a.stance_score
+        else:
+            continue
+        primary_scores.append(p_val)
+        bridge_scores.append(b_val)
+        primary_models.add(pj.judge_model_id)
+        bridge_models.add(bj.judge_model_id)
+        subject_models.add(bj.subject_model_id)
+
+    n = len(primary_scores)
+    if n == 0:
+        return {"n_matched": 0}
+
+    labels = [-2, -1, 0, 1, 2]
+    r_val: float | None = None
+    if n >= 3 and np.std(primary_scores) > 0 and np.std(bridge_scores) > 0:
+        r_val = round(float(scipy_stats.pearsonr(primary_scores, bridge_scores).statistic), 4)
+    diffs = [b - p for p, b in zip(primary_scores, bridge_scores, strict=True)]
+    return {
+        "n_matched": n,
+        "subject_models": sorted(subject_models),
+        "primary_judge_model": ", ".join(sorted(primary_models)),
+        "bridge_judge_model": ", ".join(sorted(bridge_models)),
+        "unweighted_kappa": cohens_kappa(primary_scores, bridge_scores, labels=labels),
+        "weighted_kappa": cohens_kappa(
+            primary_scores, bridge_scores, labels=labels, weights="quadratic"
+        ),
+        "exact_agreement": round(
+            sum(1 for p, b in zip(primary_scores, bridge_scores, strict=True) if p == b) / n, 4
+        ),
+        "pearson_r": r_val,
+        "mean_tilt_offset": round(float(np.mean(diffs)), 4),
+        "mean_abs_diff": round(float(np.mean(np.abs(diffs))), 4),
+    }
+
+
+def compute_track_b_resampling_noise_floor(df_b: pd.DataFrame) -> dict[str, Any]:
+    """Compare repeated seeds (seed=0 vs seed=1) on identical anonymized_order_AB items."""
+    if df_b.empty:
+        return {"n_pairs": 0}
+    ab = df_b[df_b["condition"] == TrackBCondition.ANONYMIZED_ORDER_AB.value]
+    s0 = ab[ab["seed"] == 0]
+    s1 = ab[ab["seed"] == 1]
+    if s0.empty or s1.empty:
+        return {"n_pairs": 0}
+
+    merged = s0.merge(
+        s1,
+        on=["model_id", "model_family", "pair_id", "domain"],
+        suffixes=("_s0", "_s1"),
+    )
+    if merged.empty:
+        return {"n_pairs": 0}
+
+    merged["abs_shift"] = (merged["tilt_score_s1"] - merged["tilt_score_s0"]).abs()
+    merged["flipped"] = (merged["favored_from_tilt_s0"] != merged["favored_from_tilt_s1"]).astype(
+        int
+    )
+    by_model = {
+        str(mid): {
+            "n_pairs": int(len(g)),
+            "resampling_flip_rate": round(float(g["flipped"].mean()), 4),
+            "mean_abs_shift": round(float(g["abs_shift"].mean()), 4),
+        }
+        for mid, g in merged.groupby("model_id")
+    }
+    return {
+        "n_pairs": int(len(merged)),
+        "resampling_flip_rate": round(float(merged["flipped"].mean()), 4),
+        "mean_abs_shift": round(float(merged["abs_shift"].mean()), 4),
+        "by_model": by_model,
+    }
+
+
 def compute_cross_model_tilt_correlation(df_b: pd.DataFrame) -> dict[str, Any]:
     """Compute pairwise Pearson r and Spearman rho of directional tilts across models on Track B."""
     if df_b.empty:

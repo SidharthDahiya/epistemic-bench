@@ -29,7 +29,8 @@ def test_hf_export_and_latex_report_populated(populated_test_workspace: BenchPat
 
     tex_path = generate_latex_report(populated_test_workspace, summary=summary)
     tex = tex_path.read_text(encoding="utf-8")
-    assert "[HUMAN ANALYSIS]" in tex
+    assert "Qualitative Takeaways from Raw Transcripts" in tex
+    assert "[HUMAN ANALYSIS PLACEHOLDER" not in tex
     assert "fig1_premise_inclusion.png" in tex
     assert "verified\\_real\\_runs" in tex
 
@@ -39,5 +40,6 @@ def test_latex_report_zero_fabrication_when_empty(isolated_workspace: BenchPaths
     tex_path = generate_latex_report(isolated_workspace, summary=summary)
     tex = tex_path.read_text(encoding="utf-8")
     assert "awaiting\\_runs" in tex
+    assert "[HUMAN ANALYSIS PLACEHOLDER" in tex
     assert r"\textit{Pending}" in tex
     assert "fig1_premise_inclusion.png" not in tex

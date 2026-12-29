@@ -22,31 +22,30 @@
     { passive: true }
   );
 
-  let lastCollapsedWidth = 0;
+  let lastMeasuredWidth = -1;
 
-  function syncNavbarLayout() {
-    const isCurrentlyWide = header.classList.contains("is-wide");
-    const headerWidth = header.clientWidth;
+  function syncNavbarLayout(force = false) {
+    const headerWidth = Math.round(header.clientWidth);
+    if (headerWidth === 0) return;
 
-    // While collapsed, only re-measure when the header grows so shrinking doesn't thrash layout.
-    if (!isCurrentlyWide && headerWidth <= lastCollapsedWidth && lastCollapsedWidth > 0) {
+    // Skip redundant measurements at the exact same width unless forced (e.g., fonts ready / tab return)
+    if (!force && headerWidth === lastMeasuredWidth) {
       return;
     }
+    lastMeasuredWidth = headerWidth;
 
+    const isCurrentlyWide = header.classList.contains("is-wide");
     const wasOpen = !isCurrentlyWide && menu.matches(":popover-open");
 
     header.classList.add("is-measuring");
     menu.removeAttribute("popover");
     header.classList.add("is-wide");
 
-    const fitsInline = inner.scrollWidth <= inner.clientWidth + 1;
+    const fitsInline = inner.scrollWidth <= inner.clientWidth + 2;
 
-    if (fitsInline) {
-      lastCollapsedWidth = 0;
-    } else {
+    if (!fitsInline) {
       header.classList.remove("is-wide");
       menu.setAttribute("popover", "auto");
-      lastCollapsedWidth = headerWidth;
       if (wasOpen && typeof menu.showPopover === "function") {
         try {
           menu.showPopover();
@@ -71,12 +70,20 @@
   });
 
   if (typeof ResizeObserver === "function") {
-    const ro = new ResizeObserver(() => syncNavbarLayout());
+    const ro = new ResizeObserver(() => syncNavbarLayout(false));
     ro.observe(header);
-    ro.observe(menu);
   } else {
-    window.addEventListener("resize", syncNavbarLayout, { passive: true });
+    window.addEventListener("resize", () => syncNavbarLayout(false), { passive: true });
   }
 
-  syncNavbarLayout();
+  // Re-measure cleanly after web fonts load or when returning from another browser tab
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => syncNavbarLayout(true));
+  }
+  window.addEventListener("pageshow", () => syncNavbarLayout(true));
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) syncNavbarLayout(true);
+  });
+
+  syncNavbarLayout(true);
 })();

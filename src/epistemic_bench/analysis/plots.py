@@ -432,28 +432,26 @@ def generate_all_figures(
         fig.tight_layout()
         saved.extend(_save_fig(fig, figures_dir, "fig3_track_b_order_attribution"))
 
-    # Fig 4: Human Audit vs Primary Judge (or honestly labeled AI Secondary Auditor fallback)
+    # Fig 4 (Human) & Fig 4b (AI Secondary): plot each independently whenever matched audits exist
     human_audit = summary.get("human_audit_agreement", {})
     ai_audit = summary.get("ai_auditor_agreement", {})
+    audit_jobs: list[tuple[dict[str, Any], str, str, str | None]] = []
     if human_audit.get("n_matched", 0) > 0:
-        audit = human_audit
-        stem = "fig4_human_vs_judge"
-        subtitle = None
-    elif ai_audit.get("n_matched", 0) > 0:
-        audit = ai_audit
-        stem = "fig4_ai_auditor_vs_judge"
-        subtitle = "Disclosed caveat: same-session Gemini secondary auditor (partially blinded); human audit pending."
-        # Remove any stale fig4_human_vs_judge files so AI calibration is never mislabeled as human
+        audit_jobs.append((human_audit, "fig4_human_vs_judge", "Greens", None))
+    else:
         for stale in ("fig4_human_vs_judge.png", "fig4_human_vs_judge.svg"):
             stale_path = figures_dir / stale
             if stale_path.exists():
                 stale_path.unlink()
-    else:
-        audit = {}
-        stem = ""
-        subtitle = None
+    if ai_audit.get("n_matched", 0) > 0:
+        ai_sub = (
+            f"Disclosed caveat: same-session Gemini secondary auditor (partially blinded); see human audit (n={human_audit['n_matched']}) for independent check."
+            if human_audit.get("n_matched", 0) > 0
+            else "Disclosed caveat: same-session Gemini secondary auditor (partially blinded); human audit pending."
+        )
+        audit_jobs.append((ai_audit, "fig4_ai_auditor_vs_judge", "Blues", ai_sub))
 
-    if audit.get("n_matched", 0) > 0 and stem:
+    for audit, stem, cmap, subtitle in audit_jobs:
         labels = [-2, -1, 0, 1, 2]
         mat = np.zeros((5, 5), dtype=int)
         counts = audit.get("confusion_counts", {})
@@ -465,7 +463,7 @@ def generate_all_figures(
             mat,
             annot=True,
             fmt="d",
-            cmap="Greens" if stem == "fig4_human_vs_judge" else "Blues",
+            cmap=cmap,
             xticklabels=[str(v) for v in labels],
             yticklabels=[str(v) for v in labels],
             ax=ax,

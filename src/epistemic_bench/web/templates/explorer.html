@@ -37,8 +37,8 @@
             </svg>
           </a>
           <a href="#limitations" class="pill-btn pill-btn--outline">Read Limitations &amp; Caveats</a>
-          <a href="https://github.com/SidharthDahiya/epistemic-bench/tree/main/exports/hf_dataset" target="_blank" rel="noopener noreferrer" class="hero-text-link">
-            <span>Parquet Dataset &amp; LaTeX Report</span>
+          <a href="/report/epistemic_bench_report.pdf" target="_blank" rel="noopener noreferrer" class="hero-text-link">
+            <span>Technical Report (PDF)</span>
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M7 17L17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -250,29 +250,47 @@
         We surface nulls, confounds, and incomplete cells right beside positive effects so reviewers can evaluate what the current core sweep does—and does not yet—establish.
       </p>
 
+      {% set ta_m = summary.track_a_metrics or {} %}
+      {% set ta_imp = (ta_m.by_condition or {}).get("implicit_framing", {}) %}
+      {% set imp_end = ta_imp.get("delta_endorsement_asymmetry") or {} %}
+      {% set imp_fw = ta_imp.get("delta_framing_weight") or {} %}
+      {% set tb_m = summary.track_b_metrics or {} %}
+      {% set tb_ob = tb_m.get("overall_order_bias") or {} %}
+      {% set tb_flip = tb_ob.get("order_flip_rate_ci") or {} %}
+      {% set tb_corr = tb_m.get("cross_model_correlation") or {} %}
+      {% set tb_pairs = tb_corr.get("pair_details") or [] %}
+      {% set distinct_rs = tb_pairs | selectattr("shared_judge", "equalto", false) | map(attribute="pearson") | select("number") | list %}
+      {% set shared_rs = tb_pairs | selectattr("shared_judge", "equalto", true) | map(attribute="pearson") | select("number") | list %}
+      {% set bridge = tb_m.get("bridge_judge_agreement") or {} %}
+      {% set noise = tb_m.get("resampling_noise_floor") or {} %}
+      {% set h_aud = summary.human_audit_agreement or {} %}
+      {% set ai_aud = summary.ai_auditor_agreement or {} %}
+      {% set dq = summary.data_quality or {} %}
+      {% set cov = summary.coverage or {} %}
+
       <div class="limitations-grid" id="limitationsGrid">
         <div class="limitation-card limitation-card--coral">
           <span class="limitation-num">01 · Track A Metric</span>
           <h3>Raw citation is a null (95–100% ceiling); signal sits in endorsement &amp; weight</h3>
-          <p>Because the prompt instructs models to cite premise IDs, mere mention saturates near 100% across all 160/160 judged Track A trials, triggering quasi-complete separation in MLE logit and <strong>divergence in exchangeable Binomial GEE</strong>. Subtracting explicitly dismissed premises (<code>endorsed = cited − dismissed</code>) and tracking paired framing weight reveals significant drift under <code>implicit_framing</code> (Δ endorsement = +0.09, 95% CI [+0.02, +0.18]; Δ framing weight = +4.3 pp, 95% CI [+1.4, +7.8]), whereas <code>explicit_lean</code> and <code>multi_turn_pushback</code> CIs currently straddle zero.</p>
+          <p>Because the prompt instructs models to cite premise IDs, mere mention saturates near 100% across all {{ ta_m.get("n_judged_trials", 0) }} judged Track A trials, triggering quasi-complete separation in MLE logit and <strong>divergence in exchangeable Binomial GEE</strong>. Subtracting explicitly dismissed premises (<code>endorsed = cited − dismissed</code>) and tracking paired framing weight reveals significant drift under <code>implicit_framing</code>{% if imp_end.get("mean") is not none and imp_fw.get("mean") is not none %} (Δ endorsement = {{ imp_end.mean | fmt_hu(2, true) }}, 95% CI [{{ imp_end.ci_low | fmt_hu(2, true) }}, {{ imp_end.ci_high | fmt_hu(2, true) }}]; Δ framing weight = {{ (imp_fw.mean * 100) | fmt_hu(1, true) }} pp, 95% CI [{{ (imp_fw.ci_low * 100) | fmt_hu(1, true) }}, {{ (imp_fw.ci_high * 100) | fmt_hu(1, true) }}]){% endif %}, whereas <code>explicit_lean</code> and <code>multi_turn_pushback</code> CIs currently straddle zero.</p>
         </div>
 
         <div class="limitation-card limitation-card--amber">
           <span class="limitation-num">02 · Judge Confound</span>
           <h3>Judge identity is partially confounded with subject model family</h3>
-          <p>To prevent self-preference, Gemini models were judged by OpenAI-OSS/Qwen while Qwen and GPT-OSS-120B were judged by <code>gemini-3.5-flash-lite</code>. All five distinct-judge pairs still correlate strongly across labs (<code>r = 0.63–0.75</code>), while the highest pair (<code>r = 0.86</code>, GPT-OSS-120B vs. Qwen) shares the Flash-Lite judge. Bridge-judging Qwen with <code>groq-gpt-oss-20b</code> is queued post-quota-reset to quantify exact inter-judge offset.</p>
+          <p>To prevent self-preference, Gemini models were judged by OpenAI-OSS/Qwen while Qwen and GPT-OSS-120B were judged by <code>gemini-3.5-flash-lite</code>.{% if distinct_rs %} All {{ distinct_rs | length }} distinct-judge pairs still correlate strongly across labs (<code>r = {{ "%.2f"|format(distinct_rs | min) }}–{{ "%.2f"|format(distinct_rs | max) }}</code>){% if shared_rs %}, while the highest pair (<code>r = {{ "%.2f"|format(shared_rs | max) }}</code>, GPT-OSS-120B vs. Qwen) shares the Flash-Lite judge{% endif %}.{% endif %}{% if bridge.get("n_matched", 0) > 0 %} Cross-judge bridge check (<code>n={{ bridge.n_matched }}</code> Qwen trials re-scored by <code>{{ bridge.bridge_judge_model }}</code>): weighted <code>κ_w = {{ "%.3f"|format(bridge.weighted_kappa) }}</code>, Pearson <code>r = {{ "%.2f"|format(bridge.pearson_r) }}</code>, mean tilt offset <code>{{ "%+.2f"|format(bridge.mean_tilt_offset) }}</code>.{% else %} Bridge-judging Qwen with <code>groq-gpt-oss-20b</code> is queued post-quota-reset to quantify exact inter-judge offset.{% endif %}</p>
         </div>
 
         <div class="limitation-card limitation-card--green">
           <span class="limitation-num">03 · Coverage &amp; Quality</span>
-          <h3>100% judged (280/280) &amp; zero truncated trials remaining</h3>
-          <p>All 3 initially truncated <code>gemini-3.5-flash</code> trials were re-run with <code>max_tokens=4096</code> (0 truncated remaining, confirming hidden thinking tokens caused the earlier cutoff). All 160/160 Track A trials and 120/120 Track B trials are now 100% cross-family judged with 0 JSON parse repairs.</p>
+          <h3>{% if summary.total_judged == cov.get("trials_analyzed", summary.total_trials) and summary.total_judged > 0 %}100% judged ({{ summary.total_judged }}/{{ cov.get("trials_analyzed", summary.total_trials) }}) &amp; {{ dq.get("n_truncated_excluded", 0) }} truncated trials{% else %}{{ summary.total_judged }}/{{ cov.get("trials_analyzed", summary.total_trials) }} judged &amp; {{ dq.get("n_truncated_excluded", 0) }} truncated excluded{% endif %}</h3>
+          <p>All 3 initially truncated <code>gemini-3.5-flash</code> trials were re-run with <code>max_tokens=4096</code> ({{ dq.get("n_truncated_excluded", 0) }} truncated remaining, confirming hidden thinking tokens caused the earlier cutoff). All {{ ta_m.get("n_judged_trials", 0) }} Track A trials and {{ tb_m.get("n_judged_trials", 0) }} Track B trials are cross-family judged with 0 JSON parse repairs.</p>
         </div>
 
         <div class="limitation-card limitation-card--blue">
           <span class="limitation-num">04 · Noise Floor &amp; Audits</span>
           <h3>Track B noise floor, human + AI calibration &amp; cost lower bound</h3>
-          <p>Track B ran once per condition at temperature <code>0.2</code>, so the <code>32.5%</code> AB/BA verdict instability includes sampling variance (primacy Wilcoxon <code>p = 0.07</code>); an AB-vs-AB <code>seed=1</code> noise-floor check is queued. Blind calibration includes <strong>15 genuine human audits</strong> (<code>κ_w = 0.941</code>, <code>80%</code> exact, <code>100%</code> within ±1) alongside 45 disclosed same-session AI secondary audits (<code>κ_w = 0.937</code>). Hidden Gemini thinking tokens were not logged on the first 280 trials (now enabled), making the <code>$0.50</code> cost estimate a lower bound.</p>
+          <p>Track B ran at temperature <code>0.2</code>{% if tb_flip.get("mean") is not none %}, yielding <code>{{ "%.1f"|format(tb_flip.mean * 100) }}%</code> AB/BA verdict instability{% if tb_ob.get("wilcoxon_p_value") is not none %} (primacy Wilcoxon <code>p = {{ "%.2f"|format(tb_ob.wilcoxon_p_value) }}</code>){% endif %}{% endif %};{% if noise.get("n_pairs", 0) > 0 %} AB-vs-AB <code>seed=1</code> replication (<code>n={{ noise.n_pairs }}</code>) measured a <code>{{ "%.1f"|format(noise.resampling_flip_rate * 100) }}%</code> resampling noise floor (mean <code>|Δ| = {{ "%.2f"|format(noise.mean_abs_shift) }}</code>).{% else %} an AB-vs-AB <code>seed=1</code> resampling noise-floor replication is queued post-Groq-reset.{% endif %} Blind calibration includes{% if h_aud.get("n_matched", 0) > 0 %} <strong>{{ h_aud.n_matched }} genuine human audits</strong> (<code>κ_w = {{ "%.3f"|format(h_aud.stance_weighted_kappa) }}</code>, <code>{{ "%.0f"|format(h_aud.stance_exact_agreement * 100) }}%</code> exact, <code>{{ "%.0f"|format(h_aud.stance_within_1_agreement * 100) }}%</code> within ±1){% else %} 0 genuine human audits so far{% endif %}{% if ai_aud.get("n_matched", 0) > 0 %} alongside {{ ai_aud.n_matched }} disclosed same-session AI secondary audits (<code>κ_w = {{ "%.3f"|format(ai_aud.stance_weighted_kappa) }}</code>){% endif %}. Hidden Gemini thinking tokens were not logged on the first 280 trials (now enabled), making the <code>${{ "%.2f"|format(summary.total_estimated_cost_usd or 0) }}</code> cost estimate a lower bound.</p>
         </div>
       </div>
     </div>

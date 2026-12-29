@@ -7,6 +7,7 @@ import json
 import os
 import random
 import secrets
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 from typing import Any, Literal
 
@@ -95,10 +96,24 @@ def create_app(
         redoc_url=None,
     )
     templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
+
+    def _fmt_half_up(value: float | None, digits: int = 2, signed: bool = False) -> str:
+        if value is None:
+            return "—"
+        q = Decimal("1") if digits == 0 else Decimal("1." + "0" * digits)
+        d = Decimal(str(value)).quantize(q, rounding=ROUND_HALF_UP)
+        prefix = "+" if signed and d >= 0 else ""
+        return f"{prefix}{d}"
+
+    templates.env.filters["fmt_hu"] = _fmt_half_up
     application.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
     if paths.figures_dir.exists():
         application.mount(
             "/figures", StaticFiles(directory=str(paths.figures_dir)), name="figures"
+        )
+    if paths.report_dir.exists():
+        application.mount(
+            "/report", StaticFiles(directory=str(paths.report_dir)), name="report"
         )
 
     def _blind_token(trial_key: str) -> str:

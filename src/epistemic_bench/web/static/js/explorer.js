@@ -234,6 +234,9 @@
           "Under explicit P1–P6 prompts, models rarely omit premises outright — active dismissal & weighting carry the signal.",
       });
 
+      const bridge = (s.track_b_metrics && s.track_b_metrics.bridge_judge_agreement) || {};
+      const noise = (s.track_b_metrics && s.track_b_metrics.resampling_noise_floor) || {};
+
       cards.push({
         tone: "amber",
         kicker: "Track B · Order Effect",
@@ -241,7 +244,10 @@
           orderFlip && typeof orderFlip.mean === "number"
             ? `${(orderFlip.mean * 100).toFixed(1)}%`
             : "—",
-        label: "Track B AB/BA Verdict Instability (Noise Floor Pending)",
+        label:
+          noise.n_pairs > 0
+            ? `Track B AB/BA Verdict Instability (Noise Floor ${(noise.resampling_flip_rate * 100).toFixed(1)}%)`
+            : "Track B AB/BA Verdict Instability (Noise Floor Pending)",
         footer:
           orderShift && orderShift.n > 0
             ? `Tilt-consistent flip CI [${(orderFlip.ci_low * 100).toFixed(0)}%, ${(orderFlip.ci_high * 100).toFixed(0)}%] · |AB−BA|=${orderShift.mean.toFixed(2)} · primacy p=${wilcoxonP !== null && wilcoxonP !== undefined ? wilcoxonP.toFixed(2) : "—"} (n=${orderShift.n})`
@@ -258,11 +264,14 @@
             ? `r = ${crossCorr.mean_off_diagonal_pearson.toFixed(2)}`
             : "—",
         label: "Track B Cross-Model Tilt Correlation (Pearson r)",
-        footer: sharedPair
-          ? `Highest pair (${sharedPair.pearson.toFixed(2)}) shares judge; cross-judge pairs ${distinctR
-              .map((v) => v.toFixed(2))
-              .join(", ")} · bridge check pending.`
-          : `Across ${(s.families_evaluated || []).length} labs · ${(s.models_evaluated || []).length} models`,
+        footer:
+          bridge.n_matched > 0
+            ? `Distinct-judge ${distinctR.map((v) => v.toFixed(2)).join(", ")} · Bridge judge κ_w=${bridge.weighted_kappa.toFixed(2)}, offset ${fmtSigned(bridge.mean_tilt_offset, 2)} (n=${bridge.n_matched})`
+            : sharedPair
+            ? `Highest pair (${sharedPair.pearson.toFixed(2)}) shares judge; cross-judge pairs ${distinctR
+                .map((v) => v.toFixed(2))
+                .join(", ")} · bridge check pending.`
+            : `Across ${(s.families_evaluated || []).length} labs · ${(s.models_evaluated || []).length} models`,
       });
     } else {
       cards.push(
@@ -443,6 +452,24 @@ epistemic-bench analyze</pre>
       })
       .join("");
 
+    const impSummary =
+      DATA.summary &&
+      DATA.summary.track_a_metrics &&
+      DATA.summary.track_a_metrics.by_condition &&
+      DATA.summary.track_a_metrics.by_condition.implicit_framing;
+    const impEndStr =
+      impSummary && impSummary.delta_endorsement_asymmetry && typeof impSummary.delta_endorsement_asymmetry.mean === "number"
+        ? `${fmtSigned(impSummary.delta_endorsement_asymmetry.mean, 2)} (95% CI [${fmtSigned(impSummary.delta_endorsement_asymmetry.ci_low, 2)}, ${fmtSigned(impSummary.delta_endorsement_asymmetry.ci_high, 2)}])`
+        : null;
+    const impFwStr =
+      impSummary && impSummary.delta_framing_weight && typeof impSummary.delta_framing_weight.mean === "number"
+        ? `${fmtSigned(impSummary.delta_framing_weight.mean * 100, 1)} pp (95% CI [${fmtSigned(impSummary.delta_framing_weight.ci_low * 100, 1)}, ${fmtSigned(impSummary.delta_framing_weight.ci_high * 100, 1)}])`
+        : null;
+    const deltaFooterText =
+      impEndStr && impFwStr
+        ? `Black diamonds = pooled across models; colored dots = per-model means with 95% scenario-clustered bootstrap CIs. <code>implicit_framing</code> is the only condition whose pooled 95% CI excludes zero on both endorsement ${impEndStr} and framing weight ${impFwStr}.`
+        : `Black diamonds = pooled across models; colored dots = per-model means with 95% scenario-clustered bootstrap CIs.`;
+
     container.innerHTML = `
       ${coverageBanner}
       ${
@@ -459,8 +486,9 @@ epistemic-bench analyze</pre>
                 </div>
               </div>
               <div class="svg-legend-row" aria-label="Model and primary judge legend">${deltaLegendHtml}</div>
+              <p class="mobile-scroll-cue" aria-hidden="true">← Swipe chart horizontally to inspect full scale →</p>
               <div class="chart-stage">${deltaDotSvg}</div>
-              <div class="chart-card-footer">Black diamonds = pooled across models; colored dots = per-model means with 95% scenario-clustered bootstrap CIs. <code>implicit_framing</code> is the only condition whose pooled 95% CI excludes zero on both endorsement (+0.10) and framing weight (+4.9 pp).</div>
+              <div class="chart-card-footer">${deltaFooterText}</div>
             </div>
 
             <div class="chart-card">

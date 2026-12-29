@@ -9,10 +9,12 @@ from epistemic_bench.analysis.metrics import (
     build_track_a_premise_long_frame,
     build_track_a_trial_frame,
     build_track_b_trial_frame,
+    compute_bridge_judge_agreement,
     compute_cross_model_tilt_correlation,
     compute_human_judge_agreement,
     compute_pushback_within_trial,
     compute_track_b_paired_effects,
+    compute_track_b_resampling_noise_floor,
 )
 from epistemic_bench.analysis.plots import generate_all_figures
 from epistemic_bench.analysis.stats import (
@@ -139,6 +141,13 @@ def run_analysis_pipeline(
         )
         if k in trial_map and judge_is_current(j, trial_map[k])
     }
+    bridge_judges = {
+        k: j
+        for k, j in (
+            (j.trial_key, j) for j in open_judge_store(paths.judge_bridge_jsonl).all_records()
+        )
+        if k in trial_map and judge_is_current(j, trial_map[k])
+    }
     human_audits = [
         h for h in open_human_audit_store(paths.human_audit_jsonl).all_records()
         if h.annotator_type == "human"
@@ -260,6 +269,8 @@ def run_analysis_pipeline(
         else {"n": 0, "mean": None, "ci_low": None, "ci_high": None}
     )
     cross_corr = compute_cross_model_tilt_correlation(df_b)
+    bridge_agreement = compute_bridge_judge_agreement(judges, bridge_judges)
+    noise_floor = compute_track_b_resampling_noise_floor(df_b)
 
     regression_results = fit_premise_selection_regressions(premise_df, df_a)
     agreement_summary, disagreements = compute_human_judge_agreement(
@@ -351,6 +362,8 @@ def run_analysis_pipeline(
             "overall_order_bias": order_bias_overall,
             "overall_attribution_abs_shift": attr_shift_overall,
             "cross_model_correlation": cross_corr,
+            "bridge_judge_agreement": bridge_agreement,
+            "resampling_noise_floor": noise_floor,
         },
         "regression_results": regression_results,
         "human_audit_agreement": agreement_summary,

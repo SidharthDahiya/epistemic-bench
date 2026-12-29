@@ -204,6 +204,7 @@ async def score_trials_with_cross_family_judge(
     judge_store: JSONLCheckpointStore[JudgeRecord] | None = None,
     target: Literal["final", "pushback_turn1", "pushback_turn2"] = "final",
     subject_models: list[str] | None = None,
+    tracks: list[Track] | None = None,
     store_path: Path | None = None,
 ) -> JudgeRunSummary:
     """Score unjudged completed trials using strictly cross-family LLM judges.
@@ -232,6 +233,8 @@ async def score_trials_with_cross_family_judge(
     )
     if subject_models:
         completed_trials = [t for t in completed_trials if t.model_id in set(subject_models)]
+    if tracks:
+        completed_trials = [t for t in completed_trials if t.track in set(tracks)]
     if target != "final":
         completed_trials = [
             t
