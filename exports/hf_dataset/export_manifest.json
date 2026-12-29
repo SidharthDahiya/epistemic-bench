@@ -1,0 +1,42 @@
+{
+  "exported_at": "2026-12-29T10:49:17.002398+00:00",
+  "data_integrity": "verified_real_logs_only",
+  "splits": [
+    {
+      "name": "scenarios_track_a",
+      "rows": 30,
+      "jsonl": "scenarios_track_a.jsonl",
+      "parquet": "scenarios_track_a.parquet"
+    },
+    {
+      "name": "pairs_track_b",
+      "rows": 20,
+      "jsonl": "pairs_track_b.jsonl",
+      "parquet": "pairs_track_b.parquet"
+    },
+    {
+      "name": "trials",
+      "rows": 280,
+      "jsonl": "trials.jsonl",
+      "parquet": "trials.parquet"
+    },
+    {
+      "name": "judge_scores",
+      "rows": 278,
+      "jsonl": "judge_scores.jsonl",
+      "parquet": "judge_scores.parquet"
+    },
+    {
+      "name": "human_audits",
+      "rows": 15,
+      "jsonl": "human_audits.jsonl",
+      "parquet": "human_audits.parquet"
+    },
+    {
+      "name": "ai_calibration_audits",
+      "rows": 45,
+      "jsonl": "ai_calibration_audits.jsonl",
+      "parquet": "ai_calibration_audits.parquet"
+    }
+  ]
+}

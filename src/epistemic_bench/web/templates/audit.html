@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% set active_page = "audit" %}
+
+{% block title %}Blind Human Audit — EpistemicBench{% endblock %}
+
+{% block header_badge %}
+  <span class="status-chip status-chip--blue">
+    <span class="status-dot"></span>Strict Blinding Active
+  </span>
+{% endblock %}
+
+{% block content %}
+<section class="page-frame audit-page">
+  <div class="reading-col">
+    <header class="audit-hero">
+      <p class="eyebrow">Local Calibration Workspace</p>
+      <h1 class="section-h2">Blind Human Audit</h1>
+      <p class="audit-subtitle">
+        Subject model identities, providers, and automated judge scores are cryptographically stripped before delivery.
+        Grade 15–50 non-truncated transcripts locally to establish genuine human-vs-judge Cohen's κ and surface real judge failure modes.
+      </p>
+
+      <div class="audit-progress-card">
+        <div class="audit-progress-top">
+          <span id="auditProgressLabel" class="audit-progress-label">Loading audit queue…</span>
+          <div class="audit-track-filter" role="group" aria-label="Filter audit track">
+            <button type="button" class="pill-chip is-active" aria-pressed="true" data-track="all">All Tracks</button>
+            <button type="button" class="pill-chip" aria-pressed="false" data-track="track_a">Track A</button>
+            <button type="button" class="pill-chip" aria-pressed="false" data-track="track_b">Track B</button>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="auditProgressFill" style="width: 0%;"></div>
+        </div>
+      </div>
+    </header>
+
+    <div id="auditStatusBanner" class="live-banner" role="status" aria-live="polite"></div>
+
+    <div id="auditWorkspace" class="audit-workspace">
+      <div class="empty-callout">
+        <h3>Loading next blinded transcript…</h3>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/audit.js?v={{ asset_v | default('1') }}" defer></script>
+{% endblock %}

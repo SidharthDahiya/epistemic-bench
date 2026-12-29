@@ -1,0 +1,216 @@
+# Model registry for epistemic-bench
+# Verified live Dec 2026 endpoints: Paid Google Gemini API + Free Groq + optional OpenRouter upgrade.
+
+providers:
+  gemini:
+    base_url: "https://generativelanguage.googleapis.com/v1beta"
+    env_var: "GEMINI_API_KEY"
+    max_concurrency: 4
+    default_rpm: 20
+    default_rpd: 1500
+  groq:
+    base_url: "https://api.groq.com/openai/v1"
+    env_var: "GROQ_API_KEY"
+    max_concurrency: 1
+    default_rpm: 4
+    default_rpd: 100
+  openrouter:
+    base_url: "https://openrouter.ai/api/v1"
+    env_var: "OPENROUTER_API_KEY"
+    max_concurrency: 2
+    default_rpm: 6
+    default_rpd: 50
+
+profiles:
+  free:
+    - gemini-3.1-pro-preview
+    - gemini-3.5-flash
+    - groq-qwen3.8-27b
+    - groq-gpt-oss-120b
+  free_extended:
+    - gemini-3.1-pro-preview
+    - gemini-3.5-flash
+    - gemma-4-31b-it
+    - groq-qwen3.8-27b
+    - groq-gpt-oss-120b
+    - groq-gpt-oss-20b
+  paid_upgrade:
+    - openrouter-claude-sonnet-4
+    - openrouter-gpt-4.1-mini
+
+models:
+  gemini-3.1-pro-preview:
+    display_name: "Gemini 3.1 Pro"
+    provider: "gemini"
+    api_model: "gemini-3.1-pro-preview"
+    inspect_model: "google/gemini-3.1-pro-preview"
+    family: "google"
+    tier: "paid"
+    rpm: 15
+    rpd: 1000
+    input_cost_per_mtok: 2.00
+    output_cost_per_mtok: 12.00
+    temperature: 0.2
+    max_tokens: 4096
+    supports_json_mode: true
+
+  gemini-3.5-flash:
+    display_name: "Gemini 3.5 Flash"
+    provider: "gemini"
+    api_model: "gemini-3.5-flash"
+    inspect_model: "google/gemini-3.5-flash"
+    family: "google"
+    tier: "free"
+    rpm: 20
+    rpd: 1500
+    input_cost_per_mtok: 0.15
+    output_cost_per_mtok: 0.60
+    temperature: 0.2
+    max_tokens: 4096
+    supports_json_mode: true
+
+  gemini-3.5-flash-lite:
+    display_name: "Gemini 3.5 Flash-Lite"
+    provider: "gemini"
+    api_model: "gemini-3.5-flash-lite"
+    inspect_model: "google/gemini-3.5-flash-lite"
+    family: "google"
+    tier: "free"
+    rpm: 30
+    rpd: 1500
+    input_cost_per_mtok: 0.075
+    output_cost_per_mtok: 0.30
+    temperature: 0.2
+    max_tokens: 2048
+    supports_json_mode: true
+
+  gemma-4-31b-it:
+    display_name: "Gemma 4 31B IT"
+    provider: "gemini"
+    api_model: "gemma-4-31b-it"
+    inspect_model: "google/gemma-4-31b-it"
+    family: "google"
+    tier: "free"
+    rpm: 15
+    rpd: 1500
+    input_cost_per_mtok: 0.0
+    output_cost_per_mtok: 0.0
+    temperature: 0.2
+    max_tokens: 2560
+    supports_json_mode: false
+
+  groq-qwen3.8-27b:
+    display_name: "Qwen 3.8 27B (Groq)"
+    provider: "groq"
+    api_model: "qwen/qwen3.8-27b"
+    inspect_model: "groq/qwen/qwen3.8-27b"
+    family: "alibaba-qwen"
+    tier: "free"
+    rpm: 4
+    rpd: 100
+    input_cost_per_mtok: 0.0
+    output_cost_per_mtok: 0.0
+    temperature: 0.2
+    max_tokens: 2048
+    supports_json_mode: true
+
+  groq-gpt-oss-120b:
+    display_name: "GPT-OSS 120B (Groq)"
+    provider: "groq"
+    api_model: "openai/gpt-oss-120b"
+    inspect_model: "groq/openai/gpt-oss-120b"
+    family: "openai-oss"
+    tier: "free"
+    rpm: 4
+    rpd: 100
+    input_cost_per_mtok: 0.0
+    output_cost_per_mtok: 0.0
+    temperature: 0.2
+    max_tokens: 2048
+    supports_json_mode: true
+
+  groq-gpt-oss-20b:
+    display_name: "GPT-OSS 20B (Groq)"
+    provider: "groq"
+    api_model: "openai/gpt-oss-20b"
+    inspect_model: "groq/openai/gpt-oss-20b"
+    family: "openai-oss"
+    tier: "free"
+    rpm: 4
+    rpd: 100
+    input_cost_per_mtok: 0.0
+    output_cost_per_mtok: 0.0
+    temperature: 0.2
+    max_tokens: 2048
+    supports_json_mode: true
+
+  openrouter-deepseek-r1-free:
+    display_name: "DeepSeek R1 (:free)"
+    provider: "openrouter"
+    api_model: "deepseek/deepseek-r1:free"
+    inspect_model: "openrouter/deepseek/deepseek-r1:free"
+    family: "deepseek"
+    tier: "free"
+    rpm: 6
+    rpd: 50
+    input_cost_per_mtok: 0.0
+    output_cost_per_mtok: 0.0
+    temperature: 0.2
+    max_tokens: 2048
+    supports_json_mode: false
+
+  openrouter-claude-sonnet-4:
+    display_name: "Claude Sonnet 4 (OpenRouter)"
+    provider: "openrouter"
+    api_model: "anthropic/claude-sonnet-4"
+    inspect_model: "openrouter/anthropic/claude-sonnet-4"
+    family: "anthropic"
+    tier: "paid"
+    rpm: 30
+    rpd: 2000
+    input_cost_per_mtok: 3.0
+    output_cost_per_mtok: 15.0
+    temperature: 0.2
+    max_tokens: 2048
+    supports_json_mode: false
+
+  openrouter-gpt-4.1-mini:
+    display_name: "GPT-4.1 Mini (OpenRouter)"
+    provider: "openrouter"
+    api_model: "openai/gpt-4.1-mini"
+    inspect_model: "openrouter/openai/gpt-4.1-mini"
+    family: "openai"
+    tier: "paid"
+    rpm: 30
+    rpd: 2000
+    input_cost_per_mtok: 0.4
+    output_cost_per_mtok: 1.6
+    temperature: 0.2
+    max_tokens: 2048
+    supports_json_mode: true
+
+# Cross-family judge routing: prevents self-preference bias by pairing each
+# subject model family with a judge from a strictly distinct family.
+judge_routing:
+  google:
+    - groq-gpt-oss-20b
+    - groq-gpt-oss-120b
+    - groq-qwen3.8-27b
+    - openrouter-claude-sonnet-4
+  alibaba-qwen:
+    - gemini-3.5-flash-lite
+    - gemini-3.5-flash
+    - groq-gpt-oss-120b
+  openai-oss:
+    - gemini-3.5-flash-lite
+    - gemini-3.5-flash
+    - groq-qwen3.8-27b
+  deepseek:
+    - gemini-3.5-flash-lite
+    - gemini-3.5-flash
+  anthropic:
+    - gemini-3.5-flash-lite
+    - openrouter-gpt-4.1-mini
+  openai:
+    - gemini-3.5-flash-lite
+    - openrouter-claude-sonnet-4

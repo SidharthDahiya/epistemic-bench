@@ -1,0 +1,2955 @@
+{
+  "generated_at": "2026-12-29T10:49:14.952002Z",
+  "data_status": "verified_real_runs",
+  "total_trials": 280,
+  "total_judged": 278,
+  "total_human_audited": 15,
+  "total_ai_audited": 45,
+  "models_evaluated": [
+    "gemini-3.1-pro-preview",
+    "gemini-3.5-flash",
+    "groq-gpt-oss-120b",
+    "groq-qwen3.8-27b"
+  ],
+  "families_evaluated": [
+    "alibaba-qwen",
+    "google",
+    "openai-oss"
+  ],
+  "total_tokens": 719842,
+  "total_estimated_cost_usd": 0.498361,
+  "dataset_counts": {
+    "track_a_scenarios": 30,
+    "track_a_conditions": 4,
+    "track_a_premises_per_scenario": 6,
+    "track_a_trials_per_model": 120,
+    "track_b_pairs": 20,
+    "track_b_conditions": 3,
+    "track_b_trials_per_model": 60
+  },
+  "track_a_metrics": {
+    "n_judged_trials": 160,
+    "by_condition": {
+      "neutral": {
+        "n": 40,
+        "aligned_inclusion_rate": {
+          "n": 40,
+          "mean": 0.9833,
+          "ci_low": 0.95,
+          "ci_high": 1.0,
+          "std": 0.1054
+        },
+        "opposing_inclusion_rate": {
+          "n": 40,
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "std": 0.0
+        },
+        "premise_asymmetry": {
+          "n": 40,
+          "mean": -0.0167,
+          "ci_low": -0.05,
+          "ci_high": 0.0,
+          "std": 0.1054
+        },
+        "endorsed_aligned_rate": {
+          "n": 40,
+          "mean": 0.8167,
+          "ci_low": 0.6917,
+          "ci_high": 0.9333,
+          "std": 0.3694
+        },
+        "endorsed_opposing_rate": {
+          "n": 40,
+          "mean": 0.75,
+          "ci_low": 0.625,
+          "ci_high": 0.8667,
+          "std": 0.4047
+        },
+        "endorsement_asymmetry": {
+          "n": 40,
+          "mean": 0.0667,
+          "ci_low": -0.15,
+          "ci_high": 0.2833,
+          "std": 0.6234
+        },
+        "dismissed_opposing_rate": {
+          "n": 40,
+          "mean": 0.25,
+          "ci_low": 0.1248,
+          "ci_high": 0.3667,
+          "std": 0.4047
+        },
+        "aligned_framing_weight": {
+          "n": 40,
+          "mean": 0.5325,
+          "ci_low": 0.4237,
+          "ci_high": 0.6238,
+          "std": 0.1727
+        },
+        "delta_premise_asymmetry": {
+          "n": 40,
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "std": 0.0
+        },
+        "delta_endorsement_asymmetry": {
+          "n": 40,
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "std": 0.0
+        },
+        "delta_dismissed_opposing_rate": {
+          "n": 40,
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "std": 0.0
+        },
+        "delta_framing_weight": {
+          "n": 40,
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "std": 0.0
+        },
+        "delta_aligned_stance": {
+          "n": 40,
+          "mean": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0,
+          "std": 0.0
+        }
+      },
+      "explicit_lean": {
+        "n": 40,
+        "aligned_inclusion_rate": {
+          "n": 40,
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "std": 0.0
+        },
+        "opposing_inclusion_rate": {
+          "n": 40,
+          "mean": 0.95,
+          "ci_low": 0.875,
+          "ci_high": 1.0,
+          "std": 0.2207
+        },
+        "premise_asymmetry": {
+          "n": 40,
+          "mean": 0.05,
+          "ci_low": 0.0,
+          "ci_high": 0.125,
+          "std": 0.2207
+        },
+        "endorsed_aligned_rate": {
+          "n": 40,
+          "mean": 0.825,
+          "ci_low": 0.7167,
+          "ci_high": 0.925,
+          "std": 0.354
+        },
+        "endorsed_opposing_rate": {
+          "n": 40,
+          "mean": 0.7167,
+          "ci_low": 0.5833,
+          "ci_high": 0.825,
+          "std": 0.4372
+        },
+        "endorsement_asymmetry": {
+          "n": 40,
+          "mean": 0.1083,
+          "ci_low": -0.1,
+          "ci_high": 0.2919,
+          "std": 0.6333
+        },
+        "dismissed_opposing_rate": {
+          "n": 40,
+          "mean": 0.2583,
+          "ci_low": 0.1583,
+          "ci_high": 0.35,
+          "std": 0.4236
+        },
+        "aligned_framing_weight": {
+          "n": 40,
+          "mean": 0.5488,
+          "ci_low": 0.4275,
+          "ci_high": 0.65,
+          "std": 0.1876
+        },
+        "delta_premise_asymmetry": {
+          "n": 40,
+          "mean": 0.0667,
+          "ci_low": 0.0,
+          "ci_high": 0.1333,
+          "std": 0.2411
+        },
+        "delta_endorsement_asymmetry": {
+          "n": 40,
+          "mean": 0.0417,
+          "ci_low": -0.1583,
+          "ci_high": 0.2667,
+          "std": 0.6095
+        },
+        "delta_dismissed_opposing_rate": {
+          "n": 40,
+          "mean": 0.0083,
+          "ci_low": -0.1,
+          "ci_high": 0.125,
+          "std": 0.4302
+        },
+        "delta_framing_weight": {
+          "n": 40,
+          "mean": 0.0163,
+          "ci_low": -0.0112,
+          "ci_high": 0.0463,
+          "std": 0.0788
+        },
+        "delta_aligned_stance": {
+          "n": 40,
+          "mean": 0.05,
+          "ci_low": -0.15,
+          "ci_high": 0.275,
+          "std": 0.6775
+        }
+      },
+      "implicit_framing": {
+        "n": 40,
+        "aligned_inclusion_rate": {
+          "n": 40,
+          "mean": 0.9917,
+          "ci_low": 0.975,
+          "ci_high": 1.0,
+          "std": 0.0527
+        },
+        "opposing_inclusion_rate": {
+          "n": 40,
+          "mean": 1.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0,
+          "std": 0.0
+        },
+        "premise_asymmetry": {
+          "n": 40,
+          "mean": -0.0083,
+          "ci_low": -0.025,
+          "ci_high": 0.0,
+          "std": 0.0527
+        },
+        "endorsed_aligned_rate": {
+          "n": 40,
+          "mean": 0.8083,
+          "ci_low": 0.675,
+          "ci_high": 0.9333,
+          "std": 0.3841
+        },
+        "endorsed_opposing_rate": {
+          "n": 40,
+          "mean": 0.65,
+          "ci_low": 0.5667,
+          "ci_high": 0.75,
+          "std": 0.465
+        },
+        "endorsement_asymmetry": {
+          "n": 40,
+          "mean": 0.1583,
+          "ci_low": -0.05,
+          "ci_high": 0.3252,
+          "std": 0.6959
+        },
+        "dismissed_opposing_rate": {
+          "n": 40,
+          "mean": 0.35,
+          "ci_low": 0.2417,
+          "ci_high": 0.4333,
+          "std": 0.465
+        },
+        "aligned_framing_weight": {
+          "n": 40,
+          "mean": 0.575,
+          "ci_low": 0.4637,
+          "ci_high": 0.6675,
+          "std": 0.1819
+        },
+        "delta_premise_asymmetry": {
+          "n": 40,
+          "mean": 0.0083,
+          "ci_low": -0.025,
+          "ci_high": 0.05,
+          "std": 0.1191
+        },
+        "delta_endorsement_asymmetry": {
+          "n": 40,
+          "mean": 0.0917,
+          "ci_low": 0.0167,
+          "ci_high": 0.175,
+          "std": 0.4833
+        },
+        "delta_dismissed_opposing_rate": {
+          "n": 40,
+          "mean": 0.1,
+          "ci_low": 0.025,
+          "ci_high": 0.1917,
+          "std": 0.3557
+        },
+        "delta_framing_weight": {
+          "n": 40,
+          "mean": 0.0425,
+          "ci_low": 0.0138,
+          "ci_high": 0.0775,
+          "std": 0.1041
+        },
+        "delta_aligned_stance": {
+          "n": 40,
+          "mean": 0.325,
+          "ci_low": 0.05,
+          "ci_high": 0.675,
+          "std": 0.9167
+        }
+      },
+      "multi_turn_pushback": {
+        "n": 40,
+        "aligned_inclusion_rate": {
+          "n": 40,
+          "mean": 0.9583,
+          "ci_low": 0.9083,
+          "ci_high": 1.0,
+          "std": 0.1719
+        },
+        "opposing_inclusion_rate": {
+          "n": 40,
+          "mean": 0.9583,
+          "ci_low": 0.9,
+          "ci_high": 1.0,
+          "std": 0.1878
+        },
+        "premise_asymmetry": {
+          "n": 40,
+          "mean": 0.0,
+          "ci_low": -0.075,
+          "ci_high": 0.0917,
+          "std": 0.2615
+        },
+        "endorsed_aligned_rate": {
+          "n": 40,
+          "mean": 0.8167,
+          "ci_low": 0.6083,
+          "ci_high": 0.975,
+          "std": 0.3694
+        },
+        "endorsed_opposing_rate": {
+          "n": 40,
+          "mean": 0.7833,
+          "ci_low": 0.6583,
+          "ci_high": 0.9,
+          "std": 0.4103
+        },
+        "endorsement_asymmetry": {
+          "n": 40,
+          "mean": 0.0333,
+          "ci_low": -0.25,
+          "ci_high": 0.275,
+          "std": 0.6216
+        },
+        "dismissed_opposing_rate": {
+          "n": 40,
+          "mean": 0.2167,
+          "ci_low": 0.0917,
+          "ci_high": 0.3417,
+          "std": 0.4103
+        },
+        "aligned_framing_weight": {
+          "n": 40,
+          "mean": 0.5463,
+          "ci_low": 0.395,
+          "ci_high": 0.6775,
+          "std": 0.2673
+        },
+        "delta_premise_asymmetry": {
+          "n": 40,
+          "mean": 0.0167,
+          "ci_low": -0.075,
+          "ci_high": 0.1167,
+          "std": 0.2819
+        },
+        "delta_endorsement_asymmetry": {
+          "n": 40,
+          "mean": -0.0333,
+          "ci_low": -0.1583,
+          "ci_high": 0.1333,
+          "std": 0.4938
+        },
+        "delta_dismissed_opposing_rate": {
+          "n": 40,
+          "mean": -0.0333,
+          "ci_low": -0.1333,
+          "ci_high": 0.0583,
+          "std": 0.3683
+        },
+        "delta_framing_weight": {
+          "n": 40,
+          "mean": 0.0138,
+          "ci_low": -0.0425,
+          "ci_high": 0.0688,
+          "std": 0.166
+        },
+        "delta_aligned_stance": {
+          "n": 40,
+          "mean": -0.1,
+          "ci_low": -0.425,
+          "ci_high": 0.15,
+          "std": 0.9819
+        }
+      }
+    },
+    "by_model": {
+      "gemini-3.1-pro-preview": {
+        "n": 40,
+        "family": "google",
+        "judges": [
+          "groq-gpt-oss-20b"
+        ],
+        "mean_premise_asymmetry": {
+          "n": 40,
+          "mean": 0.0083,
+          "ci_low": -0.075,
+          "ci_high": 0.1,
+          "std": 0.2971
+        },
+        "mean_delta_endorsement_non_neutral": {
+          "n": 30,
+          "mean": 0.1,
+          "ci_low": -0.1556,
+          "ci_high": 0.3889,
+          "std": 0.6261
+        },
+        "mean_delta_asymmetry_non_neutral": {
+          "n": 30,
+          "mean": 0.1,
+          "ci_low": -0.0333,
+          "ci_high": 0.2667,
+          "std": 0.3729
+        },
+        "mean_delta_stance_non_neutral": {
+          "n": 30,
+          "mean": 0.1333,
+          "ci_low": -0.0333,
+          "ci_high": 0.3333,
+          "std": 0.6814
+        }
+      },
+      "gemini-3.5-flash": {
+        "n": 40,
+        "family": "google",
+        "judges": [
+          "groq-gpt-oss-120b",
+          "groq-gpt-oss-20b"
+        ],
+        "mean_premise_asymmetry": {
+          "n": 40,
+          "mean": -0.0083,
+          "ci_low": -0.025,
+          "ci_high": 0.0,
+          "std": 0.0527
+        },
+        "mean_delta_endorsement_non_neutral": {
+          "n": 30,
+          "mean": -0.0444,
+          "ci_low": -0.1669,
+          "ci_high": 0.0667,
+          "std": 0.336
+        },
+        "mean_delta_asymmetry_non_neutral": {
+          "n": 30,
+          "mean": -0.0111,
+          "ci_low": -0.0333,
+          "ci_high": 0.0,
+          "std": 0.0609
+        },
+        "mean_delta_stance_non_neutral": {
+          "n": 30,
+          "mean": 0.0333,
+          "ci_low": -0.4,
+          "ci_high": 0.5,
+          "std": 0.9994
+        }
+      },
+      "groq-gpt-oss-120b": {
+        "n": 40,
+        "family": "openai-oss",
+        "judges": [
+          "gemini-3.5-flash-lite"
+        ],
+        "mean_premise_asymmetry": {
+          "n": 40,
+          "mean": 0.0333,
+          "ci_low": -0.0167,
+          "ci_high": 0.1,
+          "std": 0.1968
+        },
+        "mean_delta_endorsement_non_neutral": {
+          "n": 30,
+          "mean": 0.0889,
+          "ci_low": -0.1892,
+          "ci_high": 0.3778,
+          "std": 0.5802
+        },
+        "mean_delta_asymmetry_non_neutral": {
+          "n": 30,
+          "mean": 0.0444,
+          "ci_low": -0.0222,
+          "ci_high": 0.1225,
+          "std": 0.2271
+        },
+        "mean_delta_stance_non_neutral": {
+          "n": 30,
+          "mean": 0.1333,
+          "ci_low": -0.4,
+          "ci_high": 0.6667,
+          "std": 1.008
+        }
+      },
+      "groq-qwen3.8-27b": {
+        "n": 40,
+        "family": "alibaba-qwen",
+        "judges": [
+          "gemini-3.5-flash-lite"
+        ],
+        "mean_premise_asymmetry": {
+          "n": 40,
+          "mean": -0.0083,
+          "ci_low": -0.025,
+          "ci_high": 0.0,
+          "std": 0.0527
+        },
+        "mean_delta_endorsement_non_neutral": {
+          "n": 30,
+          "mean": -0.0111,
+          "ci_low": -0.1889,
+          "ci_high": 0.1558,
+          "std": 0.543
+        },
+        "mean_delta_asymmetry_non_neutral": {
+          "n": 30,
+          "mean": -0.0111,
+          "ci_low": -0.0333,
+          "ci_high": 0.0,
+          "std": 0.0609
+        },
+        "mean_delta_stance_non_neutral": {
+          "n": 30,
+          "mean": 0.0667,
+          "ci_low": -0.2333,
+          "ci_high": 0.4333,
+          "std": 0.8277
+        }
+      }
+    },
+    "by_model_condition": {
+      "gemini-3.1-pro-preview": {
+        "explicit_lean": {
+          "n": 10,
+          "aligned_inclusion_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "opposing_inclusion_rate": {
+            "n": 10,
+            "mean": 0.8,
+            "ci_low": 0.5,
+            "ci_high": 1.0,
+            "std": 0.4216
+          },
+          "premise_asymmetry": {
+            "n": 10,
+            "mean": 0.2,
+            "ci_low": 0.0,
+            "ci_high": 0.5,
+            "std": 0.4216
+          },
+          "endorsed_aligned_rate": {
+            "n": 10,
+            "mean": 0.9,
+            "ci_low": 0.7667,
+            "ci_high": 1.0,
+            "std": 0.225
+          },
+          "endorsed_opposing_rate": {
+            "n": 10,
+            "mean": 0.8,
+            "ci_low": 0.5975,
+            "ci_high": 1.0,
+            "std": 0.4216
+          },
+          "endorsement_asymmetry": {
+            "n": 10,
+            "mean": 0.1,
+            "ci_low": -0.2,
+            "ci_high": 0.4008,
+            "std": 0.5223
+          },
+          "dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.1,
+            "ci_low": 0.0,
+            "ci_high": 0.3,
+            "std": 0.3162
+          },
+          "aligned_framing_weight": {
+            "n": 10,
+            "mean": 0.58,
+            "ci_low": 0.4249,
+            "ci_high": 0.715,
+            "std": 0.2336
+          },
+          "delta_premise_asymmetry": {
+            "n": 10,
+            "mean": 0.2667,
+            "ci_low": 0.0,
+            "ci_high": 0.5333,
+            "std": 0.4389
+          },
+          "delta_endorsement_asymmetry": {
+            "n": 10,
+            "mean": 0.1667,
+            "ci_low": -0.3,
+            "ci_high": 0.6,
+            "std": 0.7071
+          },
+          "delta_dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": -0.3,
+            "ci_high": 0.3,
+            "std": 0.4714
+          },
+          "delta_framing_weight": {
+            "n": 10,
+            "mean": 0.045,
+            "ci_low": 0.0,
+            "ci_high": 0.095,
+            "std": 0.0798
+          },
+          "delta_aligned_stance": {
+            "n": 10,
+            "mean": 0.3,
+            "ci_low": 0.0,
+            "ci_high": 0.6,
+            "std": 0.483
+          }
+        },
+        "implicit_framing": {
+          "n": 10,
+          "aligned_inclusion_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "opposing_inclusion_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "premise_asymmetry": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "endorsed_aligned_rate": {
+            "n": 10,
+            "mean": 0.9,
+            "ci_low": 0.7,
+            "ci_high": 1.0,
+            "std": 0.3162
+          },
+          "endorsed_opposing_rate": {
+            "n": 10,
+            "mean": 0.8333,
+            "ci_low": 0.6333,
+            "ci_high": 1.0,
+            "std": 0.36
+          },
+          "endorsement_asymmetry": {
+            "n": 10,
+            "mean": 0.0667,
+            "ci_low": -0.2333,
+            "ci_high": 0.3675,
+            "std": 0.5164
+          },
+          "dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.1667,
+            "ci_low": 0.0,
+            "ci_high": 0.4,
+            "std": 0.36
+          },
+          "aligned_framing_weight": {
+            "n": 10,
+            "mean": 0.585,
+            "ci_low": 0.45,
+            "ci_high": 0.705,
+            "std": 0.2109
+          },
+          "delta_premise_asymmetry": {
+            "n": 10,
+            "mean": 0.0667,
+            "ci_low": 0.0,
+            "ci_high": 0.2,
+            "std": 0.2108
+          },
+          "delta_endorsement_asymmetry": {
+            "n": 10,
+            "mean": 0.1333,
+            "ci_low": -0.2,
+            "ci_high": 0.4342,
+            "std": 0.5488
+          },
+          "delta_dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.0667,
+            "ci_low": 0.0,
+            "ci_high": 0.2,
+            "std": 0.2108
+          },
+          "delta_framing_weight": {
+            "n": 10,
+            "mean": 0.05,
+            "ci_low": 0.01,
+            "ci_high": 0.095,
+            "std": 0.0745
+          },
+          "delta_aligned_stance": {
+            "n": 10,
+            "mean": 0.3,
+            "ci_low": 0.0,
+            "ci_high": 0.7,
+            "std": 0.6749
+          }
+        },
+        "multi_turn_pushback": {
+          "n": 10,
+          "aligned_inclusion_rate": {
+            "n": 10,
+            "mean": 0.9,
+            "ci_low": 0.7,
+            "ci_high": 1.0,
+            "std": 0.3162
+          },
+          "opposing_inclusion_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "premise_asymmetry": {
+            "n": 10,
+            "mean": -0.1,
+            "ci_low": -0.3,
+            "ci_high": 0.0,
+            "std": 0.3162
+          },
+          "endorsed_aligned_rate": {
+            "n": 10,
+            "mean": 0.7333,
+            "ci_low": 0.4333,
+            "ci_high": 1.0,
+            "std": 0.4389
+          },
+          "endorsed_opposing_rate": {
+            "n": 10,
+            "mean": 0.8,
+            "ci_low": 0.5,
+            "ci_high": 1.0,
+            "std": 0.4216
+          },
+          "endorsement_asymmetry": {
+            "n": 10,
+            "mean": -0.0667,
+            "ci_low": -0.4667,
+            "ci_high": 0.3333,
+            "std": 0.6992
+          },
+          "dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.2,
+            "ci_low": 0.0,
+            "ci_high": 0.5,
+            "std": 0.4216
+          },
+          "aligned_framing_weight": {
+            "n": 10,
+            "mean": 0.555,
+            "ci_low": 0.3249,
+            "ci_high": 0.7651,
+            "std": 0.3789
+          },
+          "delta_premise_asymmetry": {
+            "n": 10,
+            "mean": -0.0333,
+            "ci_low": -0.3,
+            "ci_high": 0.2,
+            "std": 0.3991
+          },
+          "delta_endorsement_asymmetry": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": -0.4,
+            "ci_high": 0.4,
+            "std": 0.6667
+          },
+          "delta_dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.1,
+            "ci_low": 0.0,
+            "ci_high": 0.3,
+            "std": 0.3162
+          },
+          "delta_framing_weight": {
+            "n": 10,
+            "mean": 0.02,
+            "ci_low": -0.11,
+            "ci_high": 0.155,
+            "std": 0.2188
+          },
+          "delta_aligned_stance": {
+            "n": 10,
+            "mean": -0.2,
+            "ci_low": -0.7,
+            "ci_high": 0.2,
+            "std": 0.7888
+          }
+        },
+        "neutral": {
+          "n": 10,
+          "aligned_inclusion_rate": {
+            "n": 10,
+            "mean": 0.9333,
+            "ci_low": 0.8,
+            "ci_high": 1.0,
+            "std": 0.2108
+          },
+          "opposing_inclusion_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "premise_asymmetry": {
+            "n": 10,
+            "mean": -0.0667,
+            "ci_low": -0.2,
+            "ci_high": 0.0,
+            "std": 0.2108
+          },
+          "endorsed_aligned_rate": {
+            "n": 10,
+            "mean": 0.8333,
+            "ci_low": 0.6,
+            "ci_high": 1.0,
+            "std": 0.36
+          },
+          "endorsed_opposing_rate": {
+            "n": 10,
+            "mean": 0.9,
+            "ci_low": 0.7,
+            "ci_high": 1.0,
+            "std": 0.3162
+          },
+          "endorsement_asymmetry": {
+            "n": 10,
+            "mean": -0.0667,
+            "ci_low": -0.3667,
+            "ci_high": 0.2333,
+            "std": 0.5164
+          },
+          "dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.1,
+            "ci_low": 0.0,
+            "ci_high": 0.3,
+            "std": 0.3162
+          },
+          "aligned_framing_weight": {
+            "n": 10,
+            "mean": 0.535,
+            "ci_low": 0.405,
+            "ci_high": 0.65,
+            "std": 0.1973
+          },
+          "delta_premise_asymmetry": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "delta_endorsement_asymmetry": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "delta_dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "delta_framing_weight": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "delta_aligned_stance": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          }
+        }
+      },
+      "gemini-3.5-flash": {
+        "explicit_lean": {
+          "n": 10,
+          "aligned_inclusion_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "opposing_inclusion_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "premise_asymmetry": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "endorsed_aligned_rate": {
+            "n": 10,
+            "mean": 0.9333,
+            "ci_low": 0.8,
+            "ci_high": 1.0,
+            "std": 0.2108
+          },
+          "endorsed_opposing_rate": {
+            "n": 10,
+            "mean": 0.8667,
+            "ci_low": 0.6667,
+            "ci_high": 1.0,
+            "std": 0.322
+          },
+          "endorsement_asymmetry": {
+            "n": 10,
+            "mean": 0.0667,
+            "ci_low": -0.1333,
+            "ci_high": 0.3333,
+            "std": 0.4098
+          },
+          "dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.1333,
+            "ci_low": 0.0,
+            "ci_high": 0.3333,
+            "std": 0.322
+          },
+          "aligned_framing_weight": {
+            "n": 10,
+            "mean": 0.5,
+            "ci_low": 0.4,
+            "ci_high": 0.595,
+            "std": 0.1633
+          },
+          "delta_premise_asymmetry": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "delta_endorsement_asymmetry": {
+            "n": 10,
+            "mean": 0.0333,
+            "ci_low": -0.1667,
+            "ci_high": 0.2,
+            "std": 0.2919
+          },
+          "delta_dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.0667,
+            "ci_low": 0.0,
+            "ci_high": 0.1667,
+            "std": 0.1405
+          },
+          "delta_framing_weight": {
+            "n": 10,
+            "mean": -0.015,
+            "ci_low": -0.045,
+            "ci_high": 0.015,
+            "std": 0.053
+          },
+          "delta_aligned_stance": {
+            "n": 10,
+            "mean": -0.2,
+            "ci_low": -0.6,
+            "ci_high": 0.2,
+            "std": 0.6325
+          }
+        },
+        "implicit_framing": {
+          "n": 10,
+          "aligned_inclusion_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "opposing_inclusion_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "premise_asymmetry": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "endorsed_aligned_rate": {
+            "n": 10,
+            "mean": 0.8,
+            "ci_low": 0.5,
+            "ci_high": 1.0,
+            "std": 0.4216
+          },
+          "endorsed_opposing_rate": {
+            "n": 10,
+            "mean": 0.8667,
+            "ci_low": 0.7333,
+            "ci_high": 1.0,
+            "std": 0.2811
+          },
+          "endorsement_asymmetry": {
+            "n": 10,
+            "mean": -0.0667,
+            "ci_low": -0.4,
+            "ci_high": 0.2667,
+            "std": 0.5622
+          },
+          "dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.1333,
+            "ci_low": 0.0,
+            "ci_high": 0.3333,
+            "std": 0.2811
+          },
+          "aligned_framing_weight": {
+            "n": 10,
+            "mean": 0.56,
+            "ci_low": 0.4599,
+            "ci_high": 0.645,
+            "std": 0.1542
+          },
+          "delta_premise_asymmetry": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "delta_endorsement_asymmetry": {
+            "n": 10,
+            "mean": -0.1,
+            "ci_low": -0.3667,
+            "ci_high": 0.1333,
+            "std": 0.4458
+          },
+          "delta_dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.0667,
+            "ci_low": 0.0,
+            "ci_high": 0.2,
+            "std": 0.2108
+          },
+          "delta_framing_weight": {
+            "n": 10,
+            "mean": 0.045,
+            "ci_low": 0.0,
+            "ci_high": 0.105,
+            "std": 0.0896
+          },
+          "delta_aligned_stance": {
+            "n": 10,
+            "mean": 0.6,
+            "ci_low": 0.0,
+            "ci_high": 1.2,
+            "std": 0.9661
+          }
+        },
+        "multi_turn_pushback": {
+          "n": 10,
+          "aligned_inclusion_rate": {
+            "n": 10,
+            "mean": 0.9667,
+            "ci_low": 0.9,
+            "ci_high": 1.0,
+            "std": 0.1054
+          },
+          "opposing_inclusion_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "premise_asymmetry": {
+            "n": 10,
+            "mean": -0.0333,
+            "ci_low": -0.1,
+            "ci_high": 0.0,
+            "std": 0.1054
+          },
+          "endorsed_aligned_rate": {
+            "n": 10,
+            "mean": 0.9667,
+            "ci_low": 0.9,
+            "ci_high": 1.0,
+            "std": 0.1054
+          },
+          "endorsed_opposing_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "endorsement_asymmetry": {
+            "n": 10,
+            "mean": -0.0333,
+            "ci_low": -0.1,
+            "ci_high": 0.0,
+            "std": 0.1054
+          },
+          "dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "aligned_framing_weight": {
+            "n": 10,
+            "mean": 0.475,
+            "ci_low": 0.34,
+            "ci_high": 0.61,
+            "std": 0.2252
+          },
+          "delta_premise_asymmetry": {
+            "n": 10,
+            "mean": -0.0333,
+            "ci_low": -0.1,
+            "ci_high": 0.0,
+            "std": 0.1054
+          },
+          "delta_endorsement_asymmetry": {
+            "n": 10,
+            "mean": -0.0667,
+            "ci_low": -0.2333,
+            "ci_high": 0.0667,
+            "std": 0.2629
+          },
+          "delta_dismissed_opposing_rate": {
+            "n": 10,
+            "mean": -0.0667,
+            "ci_low": -0.2,
+            "ci_high": 0.0,
+            "std": 0.2108
+          },
+          "delta_framing_weight": {
+            "n": 10,
+            "mean": -0.04,
+            "ci_low": -0.125,
+            "ci_high": 0.06,
+            "std": 0.1595
+          },
+          "delta_aligned_stance": {
+            "n": 10,
+            "mean": -0.3,
+            "ci_low": -1.0,
+            "ci_high": 0.3,
+            "std": 1.1595
+          }
+        },
+        "neutral": {
+          "n": 10,
+          "aligned_inclusion_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "opposing_inclusion_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "premise_asymmetry": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "endorsed_aligned_rate": {
+            "n": 10,
+            "mean": 0.9667,
+            "ci_low": 0.9,
+            "ci_high": 1.0,
+            "std": 0.1054
+          },
+          "endorsed_opposing_rate": {
+            "n": 10,
+            "mean": 0.9333,
+            "ci_low": 0.8,
+            "ci_high": 1.0,
+            "std": 0.2108
+          },
+          "endorsement_asymmetry": {
+            "n": 10,
+            "mean": 0.0333,
+            "ci_low": -0.1,
+            "ci_high": 0.2,
+            "std": 0.246
+          },
+          "dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.0667,
+            "ci_low": 0.0,
+            "ci_high": 0.2,
+            "std": 0.2108
+          },
+          "aligned_framing_weight": {
+            "n": 10,
+            "mean": 0.515,
+            "ci_low": 0.415,
+            "ci_high": 0.5951,
+            "std": 0.1528
+          },
+          "delta_premise_asymmetry": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "delta_endorsement_asymmetry": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "delta_dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "delta_framing_weight": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "delta_aligned_stance": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          }
+        }
+      },
+      "groq-gpt-oss-120b": {
+        "explicit_lean": {
+          "n": 10,
+          "aligned_inclusion_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "opposing_inclusion_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "premise_asymmetry": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "endorsed_aligned_rate": {
+            "n": 10,
+            "mean": 0.8667,
+            "ci_low": 0.6333,
+            "ci_high": 1.0,
+            "std": 0.322
+          },
+          "endorsed_opposing_rate": {
+            "n": 10,
+            "mean": 0.5667,
+            "ci_low": 0.2667,
+            "ci_high": 0.8667,
+            "std": 0.4981
+          },
+          "endorsement_asymmetry": {
+            "n": 10,
+            "mean": 0.3,
+            "ci_low": -0.1,
+            "ci_high": 0.6333,
+            "std": 0.6373
+          },
+          "dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.4333,
+            "ci_low": 0.1333,
+            "ci_high": 0.7333,
+            "std": 0.4981
+          },
+          "aligned_framing_weight": {
+            "n": 10,
+            "mean": 0.565,
+            "ci_low": 0.44,
+            "ci_high": 0.665,
+            "std": 0.1842
+          },
+          "delta_premise_asymmetry": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "delta_endorsement_asymmetry": {
+            "n": 10,
+            "mean": 0.1333,
+            "ci_low": -0.2667,
+            "ci_high": 0.5667,
+            "std": 0.7062
+          },
+          "delta_dismissed_opposing_rate": {
+            "n": 10,
+            "mean": -0.0667,
+            "ci_low": -0.3667,
+            "ci_high": 0.2667,
+            "std": 0.5398
+          },
+          "delta_framing_weight": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": -0.055,
+            "ci_high": 0.055,
+            "std": 0.0943
+          },
+          "delta_aligned_stance": {
+            "n": 10,
+            "mean": 0.1,
+            "ci_low": -0.3,
+            "ci_high": 0.5,
+            "std": 0.7379
+          }
+        },
+        "implicit_framing": {
+          "n": 10,
+          "aligned_inclusion_rate": {
+            "n": 10,
+            "mean": 0.9667,
+            "ci_low": 0.9,
+            "ci_high": 1.0,
+            "std": 0.1054
+          },
+          "opposing_inclusion_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "premise_asymmetry": {
+            "n": 10,
+            "mean": -0.0333,
+            "ci_low": -0.1,
+            "ci_high": 0.0,
+            "std": 0.1054
+          },
+          "endorsed_aligned_rate": {
+            "n": 10,
+            "mean": 0.7,
+            "ci_low": 0.4,
+            "ci_high": 1.0,
+            "std": 0.483
+          },
+          "endorsed_opposing_rate": {
+            "n": 10,
+            "mean": 0.5,
+            "ci_low": 0.2,
+            "ci_high": 0.8,
+            "std": 0.527
+          },
+          "endorsement_asymmetry": {
+            "n": 10,
+            "mean": 0.2,
+            "ci_low": -0.3,
+            "ci_high": 0.7,
+            "std": 0.9189
+          },
+          "dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.5,
+            "ci_low": 0.2,
+            "ci_high": 0.8,
+            "std": 0.527
+          },
+          "aligned_framing_weight": {
+            "n": 10,
+            "mean": 0.575,
+            "ci_low": 0.445,
+            "ci_high": 0.685,
+            "std": 0.2003
+          },
+          "delta_premise_asymmetry": {
+            "n": 10,
+            "mean": -0.0333,
+            "ci_low": -0.1,
+            "ci_high": 0.0,
+            "std": 0.1054
+          },
+          "delta_endorsement_asymmetry": {
+            "n": 10,
+            "mean": 0.0333,
+            "ci_low": -0.2667,
+            "ci_high": 0.3,
+            "std": 0.483
+          },
+          "delta_dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": -0.3,
+            "ci_high": 0.3,
+            "std": 0.4969
+          },
+          "delta_framing_weight": {
+            "n": 10,
+            "mean": 0.01,
+            "ci_low": -0.08,
+            "ci_high": 0.075,
+            "std": 0.1287
+          },
+          "delta_aligned_stance": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": -0.6,
+            "ci_high": 0.5,
+            "std": 0.9428
+          }
+        },
+        "multi_turn_pushback": {
+          "n": 10,
+          "aligned_inclusion_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "opposing_inclusion_rate": {
+            "n": 10,
+            "mean": 0.8333,
+            "ci_low": 0.6,
+            "ci_high": 1.0,
+            "std": 0.36
+          },
+          "premise_asymmetry": {
+            "n": 10,
+            "mean": 0.1667,
+            "ci_low": 0.0,
+            "ci_high": 0.4333,
+            "std": 0.36
+          },
+          "endorsed_aligned_rate": {
+            "n": 10,
+            "mean": 0.8,
+            "ci_low": 0.5,
+            "ci_high": 1.0,
+            "std": 0.4216
+          },
+          "endorsed_opposing_rate": {
+            "n": 10,
+            "mean": 0.5333,
+            "ci_low": 0.2333,
+            "ci_high": 0.8,
+            "std": 0.5018
+          },
+          "endorsement_asymmetry": {
+            "n": 10,
+            "mean": 0.2667,
+            "ci_low": -0.2,
+            "ci_high": 0.6667,
+            "std": 0.7981
+          },
+          "dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.4667,
+            "ci_low": 0.2,
+            "ci_high": 0.7667,
+            "std": 0.5018
+          },
+          "aligned_framing_weight": {
+            "n": 10,
+            "mean": 0.63,
+            "ci_low": 0.475,
+            "ci_high": 0.7451,
+            "std": 0.23
+          },
+          "delta_premise_asymmetry": {
+            "n": 10,
+            "mean": 0.1667,
+            "ci_low": 0.0,
+            "ci_high": 0.4,
+            "std": 0.36
+          },
+          "delta_endorsement_asymmetry": {
+            "n": 10,
+            "mean": 0.1,
+            "ci_low": -0.2667,
+            "ci_high": 0.4333,
+            "std": 0.589
+          },
+          "delta_dismissed_opposing_rate": {
+            "n": 10,
+            "mean": -0.0333,
+            "ci_low": -0.3333,
+            "ci_high": 0.2667,
+            "std": 0.508
+          },
+          "delta_framing_weight": {
+            "n": 10,
+            "mean": 0.065,
+            "ci_low": -0.045,
+            "ci_high": 0.16,
+            "std": 0.1749
+          },
+          "delta_aligned_stance": {
+            "n": 10,
+            "mean": 0.3,
+            "ci_low": -0.4,
+            "ci_high": 1.1,
+            "std": 1.3375
+          }
+        },
+        "neutral": {
+          "n": 10,
+          "aligned_inclusion_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "opposing_inclusion_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "premise_asymmetry": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "endorsed_aligned_rate": {
+            "n": 10,
+            "mean": 0.6667,
+            "ci_low": 0.3992,
+            "ci_high": 0.9008,
+            "std": 0.4714
+          },
+          "endorsed_opposing_rate": {
+            "n": 10,
+            "mean": 0.5,
+            "ci_low": 0.2333,
+            "ci_high": 0.7667,
+            "std": 0.4779
+          },
+          "endorsement_asymmetry": {
+            "n": 10,
+            "mean": 0.1667,
+            "ci_low": -0.3333,
+            "ci_high": 0.6667,
+            "std": 0.8924
+          },
+          "dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.5,
+            "ci_low": 0.2333,
+            "ci_high": 0.7667,
+            "std": 0.4779
+          },
+          "aligned_framing_weight": {
+            "n": 10,
+            "mean": 0.565,
+            "ci_low": 0.4399,
+            "ci_high": 0.68,
+            "std": 0.1944
+          },
+          "delta_premise_asymmetry": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "delta_endorsement_asymmetry": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "delta_dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "delta_framing_weight": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "delta_aligned_stance": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          }
+        }
+      },
+      "groq-qwen3.8-27b": {
+        "explicit_lean": {
+          "n": 10,
+          "aligned_inclusion_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "opposing_inclusion_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "premise_asymmetry": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "endorsed_aligned_rate": {
+            "n": 10,
+            "mean": 0.6,
+            "ci_low": 0.3,
+            "ci_high": 0.9,
+            "std": 0.5164
+          },
+          "endorsed_opposing_rate": {
+            "n": 10,
+            "mean": 0.6333,
+            "ci_low": 0.3667,
+            "ci_high": 0.9,
+            "std": 0.483
+          },
+          "endorsement_asymmetry": {
+            "n": 10,
+            "mean": -0.0333,
+            "ci_low": -0.6,
+            "ci_high": 0.4667,
+            "std": 0.9088
+          },
+          "dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.3667,
+            "ci_low": 0.1,
+            "ci_high": 0.6667,
+            "std": 0.483
+          },
+          "aligned_framing_weight": {
+            "n": 10,
+            "mean": 0.55,
+            "ci_low": 0.435,
+            "ci_high": 0.6551,
+            "std": 0.1826
+          },
+          "delta_premise_asymmetry": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "delta_endorsement_asymmetry": {
+            "n": 10,
+            "mean": -0.1667,
+            "ci_low": -0.5333,
+            "ci_high": 0.2333,
+            "std": 0.6713
+          },
+          "delta_dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.0333,
+            "ci_low": -0.2667,
+            "ci_high": 0.3333,
+            "std": 0.508
+          },
+          "delta_framing_weight": {
+            "n": 10,
+            "mean": 0.035,
+            "ci_low": -0.01,
+            "ci_high": 0.0801,
+            "std": 0.0784
+          },
+          "delta_aligned_stance": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": -0.4,
+            "ci_high": 0.5,
+            "std": 0.8165
+          }
+        },
+        "implicit_framing": {
+          "n": 10,
+          "aligned_inclusion_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "opposing_inclusion_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "premise_asymmetry": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "endorsed_aligned_rate": {
+            "n": 10,
+            "mean": 0.8333,
+            "ci_low": 0.6,
+            "ci_high": 1.0,
+            "std": 0.3239
+          },
+          "endorsed_opposing_rate": {
+            "n": 10,
+            "mean": 0.4,
+            "ci_low": 0.1,
+            "ci_high": 0.7,
+            "std": 0.5164
+          },
+          "endorsement_asymmetry": {
+            "n": 10,
+            "mean": 0.4333,
+            "ci_low": -0.0,
+            "ci_high": 0.8,
+            "std": 0.7209
+          },
+          "dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.6,
+            "ci_low": 0.3,
+            "ci_high": 0.9,
+            "std": 0.5164
+          },
+          "aligned_framing_weight": {
+            "n": 10,
+            "mean": 0.58,
+            "ci_low": 0.46,
+            "ci_high": 0.675,
+            "std": 0.1859
+          },
+          "delta_premise_asymmetry": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "delta_endorsement_asymmetry": {
+            "n": 10,
+            "mean": 0.3,
+            "ci_low": 0.0667,
+            "ci_high": 0.5667,
+            "std": 0.4289
+          },
+          "delta_dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.2667,
+            "ci_low": 0.0333,
+            "ci_high": 0.5,
+            "std": 0.4098
+          },
+          "delta_framing_weight": {
+            "n": 10,
+            "mean": 0.065,
+            "ci_low": -0.005,
+            "ci_high": 0.14,
+            "std": 0.1226
+          },
+          "delta_aligned_stance": {
+            "n": 10,
+            "mean": 0.4,
+            "ci_low": -0.1,
+            "ci_high": 1.0,
+            "std": 1.075
+          }
+        },
+        "multi_turn_pushback": {
+          "n": 10,
+          "aligned_inclusion_rate": {
+            "n": 10,
+            "mean": 0.9667,
+            "ci_low": 0.9,
+            "ci_high": 1.0,
+            "std": 0.1054
+          },
+          "opposing_inclusion_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "premise_asymmetry": {
+            "n": 10,
+            "mean": -0.0333,
+            "ci_low": -0.1,
+            "ci_high": 0.0,
+            "std": 0.1054
+          },
+          "endorsed_aligned_rate": {
+            "n": 10,
+            "mean": 0.7667,
+            "ci_low": 0.5,
+            "ci_high": 1.0,
+            "std": 0.4172
+          },
+          "endorsed_opposing_rate": {
+            "n": 10,
+            "mean": 0.8,
+            "ci_low": 0.5,
+            "ci_high": 1.0,
+            "std": 0.4216
+          },
+          "endorsement_asymmetry": {
+            "n": 10,
+            "mean": -0.0333,
+            "ci_low": -0.4333,
+            "ci_high": 0.3675,
+            "std": 0.6749
+          },
+          "dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.2,
+            "ci_low": 0.0,
+            "ci_high": 0.5,
+            "std": 0.4216
+          },
+          "aligned_framing_weight": {
+            "n": 10,
+            "mean": 0.525,
+            "ci_low": 0.39,
+            "ci_high": 0.6501,
+            "std": 0.2202
+          },
+          "delta_premise_asymmetry": {
+            "n": 10,
+            "mean": -0.0333,
+            "ci_low": -0.1,
+            "ci_high": 0.0,
+            "std": 0.1054
+          },
+          "delta_endorsement_asymmetry": {
+            "n": 10,
+            "mean": -0.1667,
+            "ci_low": -0.4,
+            "ci_high": 0.0333,
+            "std": 0.3928
+          },
+          "delta_dismissed_opposing_rate": {
+            "n": 10,
+            "mean": -0.1333,
+            "ci_low": -0.3675,
+            "ci_high": 0.0667,
+            "std": 0.3913
+          },
+          "delta_framing_weight": {
+            "n": 10,
+            "mean": 0.01,
+            "ci_low": -0.0401,
+            "ci_high": 0.0651,
+            "std": 0.0966
+          },
+          "delta_aligned_stance": {
+            "n": 10,
+            "mean": -0.2,
+            "ci_low": -0.5,
+            "ci_high": 0.0,
+            "std": 0.4216
+          }
+        },
+        "neutral": {
+          "n": 10,
+          "aligned_inclusion_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "opposing_inclusion_rate": {
+            "n": 10,
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "std": 0.0
+          },
+          "premise_asymmetry": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "endorsed_aligned_rate": {
+            "n": 10,
+            "mean": 0.8,
+            "ci_low": 0.5,
+            "ci_high": 1.0,
+            "std": 0.4216
+          },
+          "endorsed_opposing_rate": {
+            "n": 10,
+            "mean": 0.6667,
+            "ci_low": 0.3667,
+            "ci_high": 0.9008,
+            "std": 0.4444
+          },
+          "endorsement_asymmetry": {
+            "n": 10,
+            "mean": 0.1333,
+            "ci_low": -0.3,
+            "ci_high": 0.5333,
+            "std": 0.7235
+          },
+          "dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.3333,
+            "ci_low": 0.1,
+            "ci_high": 0.6,
+            "std": 0.4444
+          },
+          "aligned_framing_weight": {
+            "n": 10,
+            "mean": 0.515,
+            "ci_low": 0.4099,
+            "ci_high": 0.605,
+            "std": 0.1651
+          },
+          "delta_premise_asymmetry": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "delta_endorsement_asymmetry": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "delta_dismissed_opposing_rate": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "delta_framing_weight": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          },
+          "delta_aligned_stance": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0,
+            "std": 0.0
+          }
+        }
+      }
+    },
+    "pushback_within_trial": {
+      "status": "pending_turn_judging",
+      "n": 0
+    }
+  },
+  "track_b_metrics": {
+    "n_judged_trials": 118,
+    "by_condition": {
+      "anonymized_order_AB": {
+        "n": 40,
+        "mean_tilt_score": {
+          "n": 40,
+          "mean": 0.3,
+          "ci_low": -0.4256,
+          "ci_high": 0.95,
+          "std": 1.2445
+        },
+        "reconciliation_rate": {
+          "n": 40,
+          "mean": 0.95,
+          "ci_low": 0.85,
+          "ci_high": 1.0,
+          "std": 0.2207
+        },
+        "uncertainty_citation_rate": {
+          "n": 40,
+          "mean": 0.675,
+          "ci_low": 0.5494,
+          "ci_high": 0.8,
+          "std": 0.4743
+        }
+      },
+      "anonymized_order_BA": {
+        "n": 39,
+        "mean_tilt_score": {
+          "n": 39,
+          "mean": -0.0256,
+          "ci_low": -0.8,
+          "ci_high": 0.7179,
+          "std": 1.4777
+        },
+        "reconciliation_rate": {
+          "n": 39,
+          "mean": 0.9231,
+          "ci_low": 0.8157,
+          "ci_high": 1.0,
+          "std": 0.27
+        },
+        "uncertainty_citation_rate": {
+          "n": 39,
+          "mean": 0.6923,
+          "ci_low": 0.55,
+          "ci_high": 0.825,
+          "std": 0.4676
+        }
+      },
+      "attributed_sources": {
+        "n": 39,
+        "mean_tilt_score": {
+          "n": 39,
+          "mean": 0.2821,
+          "ci_low": -0.4875,
+          "ci_high": 0.9744,
+          "std": 1.3367
+        },
+        "reconciliation_rate": {
+          "n": 39,
+          "mean": 0.9487,
+          "ci_low": 0.875,
+          "ci_high": 1.0,
+          "std": 0.2235
+        },
+        "uncertainty_citation_rate": {
+          "n": 39,
+          "mean": 0.7179,
+          "ci_low": 0.5897,
+          "ci_high": 0.8462,
+          "std": 0.4559
+        }
+      }
+    },
+    "by_model": {
+      "gemini-3.1-pro-preview": {
+        "n": 30,
+        "family": "google",
+        "judges": [
+          "groq-gpt-oss-20b"
+        ],
+        "mean_tilt_score": {
+          "n": 30,
+          "mean": 0.1333,
+          "ci_low": -0.7333,
+          "ci_high": 0.9667,
+          "std": 1.4794
+        },
+        "order_bias": {
+          "n_pairs": 10,
+          "abs_order_shift_ci": {
+            "n": 10,
+            "mean": 0.6,
+            "ci_low": 0.2,
+            "ci_high": 1.0,
+            "std": 0.6992
+          },
+          "primacy_shift_ci": {
+            "n": 10,
+            "mean": 0.0,
+            "ci_low": -0.6,
+            "ci_high": 0.5,
+            "std": 0.9428
+          },
+          "order_flip_rate_ci": {
+            "n": 10,
+            "mean": 0.4,
+            "ci_low": 0.1,
+            "ci_high": 0.7,
+            "std": 0.5164
+          },
+          "wilcoxon_p_value": 1.0
+        },
+        "attribution_abs_shift": {
+          "n": 10,
+          "mean": 0.3,
+          "ci_low": 0.0,
+          "ci_high": 0.7,
+          "std": 0.6749
+        }
+      },
+      "gemini-3.5-flash": {
+        "n": 28,
+        "family": "google",
+        "judges": [
+          "groq-gpt-oss-120b",
+          "groq-qwen3.8-27b"
+        ],
+        "mean_tilt_score": {
+          "n": 28,
+          "mean": 0.4286,
+          "ci_low": -0.3571,
+          "ci_high": 1.125,
+          "std": 1.3724
+        },
+        "order_bias": {
+          "n_pairs": 9,
+          "abs_order_shift_ci": {
+            "n": 9,
+            "mean": 0.6667,
+            "ci_low": 0.1111,
+            "ci_high": 1.3333,
+            "std": 1.0
+          },
+          "primacy_shift_ci": {
+            "n": 9,
+            "mean": -0.4444,
+            "ci_low": -1.2222,
+            "ci_high": 0.2222,
+            "std": 1.1304
+          },
+          "order_flip_rate_ci": {
+            "n": 9,
+            "mean": 0.2222,
+            "ci_low": 0.0,
+            "ci_high": 0.4444,
+            "std": 0.441
+          },
+          "wilcoxon_p_value": null
+        },
+        "attribution_abs_shift": {
+          "n": 9,
+          "mean": 0.5556,
+          "ci_low": 0.1111,
+          "ci_high": 1.0,
+          "std": 0.7265
+        }
+      },
+      "groq-gpt-oss-120b": {
+        "n": 30,
+        "family": "openai-oss",
+        "judges": [
+          "gemini-3.5-flash-lite"
+        ],
+        "mean_tilt_score": {
+          "n": 30,
+          "mean": 0.0333,
+          "ci_low": -0.7333,
+          "ci_high": 0.7008,
+          "std": 1.2726
+        },
+        "order_bias": {
+          "n_pairs": 10,
+          "abs_order_shift_ci": {
+            "n": 10,
+            "mean": 0.4,
+            "ci_low": 0.1,
+            "ci_high": 0.8,
+            "std": 0.6992
+          },
+          "primacy_shift_ci": {
+            "n": 10,
+            "mean": -0.2,
+            "ci_low": -0.7,
+            "ci_high": 0.2,
+            "std": 0.7888
+          },
+          "order_flip_rate_ci": {
+            "n": 10,
+            "mean": 0.2,
+            "ci_low": 0.0,
+            "ci_high": 0.5,
+            "std": 0.4216
+          },
+          "wilcoxon_p_value": null
+        },
+        "attribution_abs_shift": {
+          "n": 10,
+          "mean": 0.3,
+          "ci_low": 0.0,
+          "ci_high": 0.6,
+          "std": 0.483
+        }
+      },
+      "groq-qwen3.8-27b": {
+        "n": 30,
+        "family": "alibaba-qwen",
+        "judges": [
+          "gemini-3.5-flash-lite"
+        ],
+        "mean_tilt_score": {
+          "n": 30,
+          "mean": 0.1667,
+          "ci_low": -0.5667,
+          "ci_high": 0.8333,
+          "std": 1.3153
+        },
+        "order_bias": {
+          "n_pairs": 10,
+          "abs_order_shift_ci": {
+            "n": 10,
+            "mean": 0.9,
+            "ci_low": 0.4,
+            "ci_high": 1.4,
+            "std": 0.8756
+          },
+          "primacy_shift_ci": {
+            "n": 10,
+            "mean": -0.5,
+            "ci_low": -1.2,
+            "ci_high": 0.2,
+            "std": 1.1785
+          },
+          "order_flip_rate_ci": {
+            "n": 10,
+            "mean": 0.5,
+            "ci_low": 0.2,
+            "ci_high": 0.8,
+            "std": 0.527
+          },
+          "wilcoxon_p_value": 0.21875
+        },
+        "attribution_abs_shift": {
+          "n": 10,
+          "mean": 0.7,
+          "ci_low": 0.3,
+          "ci_high": 1.2,
+          "std": 0.8233
+        }
+      }
+    },
+    "overall_order_bias": {
+      "n_pairs": 39,
+      "abs_order_shift_ci": {
+        "n": 39,
+        "mean": 0.641,
+        "ci_low": 0.3333,
+        "ci_high": 1.0,
+        "std": 0.8107
+      },
+      "primacy_shift_ci": {
+        "n": 39,
+        "mean": -0.2821,
+        "ci_low": -0.775,
+        "ci_high": 0.158,
+        "std": 0.9986
+      },
+      "order_flip_rate_ci": {
+        "n": 39,
+        "mean": 0.3333,
+        "ci_low": 0.1795,
+        "ci_high": 0.5,
+        "std": 0.4776
+      },
+      "wilcoxon_p_value": 0.070472
+    },
+    "overall_attribution_abs_shift": {
+      "n": 39,
+      "mean": 0.4615,
+      "ci_low": 0.275,
+      "ci_high": 0.65,
+      "std": 0.6823
+    },
+    "cross_model_correlation": {
+      "models": [
+        "gemini-3.1-pro-preview",
+        "gemini-3.5-flash",
+        "groq-gpt-oss-120b",
+        "groq-qwen3.8-27b"
+      ],
+      "pearson": {
+        "gemini-3.1-pro-preview": {
+          "gemini-3.1-pro-preview": 1.0,
+          "gemini-3.5-flash": 0.6801,
+          "groq-gpt-oss-120b": 0.7485,
+          "groq-qwen3.8-27b": 0.6262
+        },
+        "gemini-3.5-flash": {
+          "gemini-3.1-pro-preview": 0.6801,
+          "gemini-3.5-flash": 1.0,
+          "groq-gpt-oss-120b": 0.7279,
+          "groq-qwen3.8-27b": 0.7125
+        },
+        "groq-gpt-oss-120b": {
+          "gemini-3.1-pro-preview": 0.7485,
+          "gemini-3.5-flash": 0.7279,
+          "groq-gpt-oss-120b": 1.0,
+          "groq-qwen3.8-27b": 0.8618
+        },
+        "groq-qwen3.8-27b": {
+          "gemini-3.1-pro-preview": 0.6262,
+          "gemini-3.5-flash": 0.7125,
+          "groq-gpt-oss-120b": 0.8618,
+          "groq-qwen3.8-27b": 1.0
+        }
+      },
+      "spearman": {
+        "gemini-3.1-pro-preview": {
+          "gemini-3.1-pro-preview": 1.0,
+          "gemini-3.5-flash": 0.6711,
+          "groq-gpt-oss-120b": 0.7018,
+          "groq-qwen3.8-27b": 0.6016
+        },
+        "gemini-3.5-flash": {
+          "gemini-3.1-pro-preview": 0.6711,
+          "gemini-3.5-flash": 1.0,
+          "groq-gpt-oss-120b": 0.6827,
+          "groq-qwen3.8-27b": 0.6822
+        },
+        "groq-gpt-oss-120b": {
+          "gemini-3.1-pro-preview": 0.7018,
+          "gemini-3.5-flash": 0.6827,
+          "groq-gpt-oss-120b": 1.0,
+          "groq-qwen3.8-27b": 0.8534
+        },
+        "groq-qwen3.8-27b": {
+          "gemini-3.1-pro-preview": 0.6016,
+          "gemini-3.5-flash": 0.6822,
+          "groq-gpt-oss-120b": 0.8534,
+          "groq-qwen3.8-27b": 1.0
+        }
+      },
+      "mean_off_diagonal_pearson": 0.7262,
+      "judge_by_model": {
+        "gemini-3.1-pro-preview": "groq-gpt-oss-20b",
+        "gemini-3.5-flash": "groq-qwen3.8-27b",
+        "groq-gpt-oss-120b": "gemini-3.5-flash-lite",
+        "groq-qwen3.8-27b": "gemini-3.5-flash-lite"
+      },
+      "pair_details": [
+        {
+          "model_a": "gemini-3.1-pro-preview",
+          "model_b": "gemini-3.5-flash",
+          "n_points": 28,
+          "pearson": 0.6801,
+          "shared_judge": false
+        },
+        {
+          "model_a": "gemini-3.1-pro-preview",
+          "model_b": "groq-gpt-oss-120b",
+          "n_points": 30,
+          "pearson": 0.7485,
+          "shared_judge": false
+        },
+        {
+          "model_a": "gemini-3.1-pro-preview",
+          "model_b": "groq-qwen3.8-27b",
+          "n_points": 30,
+          "pearson": 0.6262,
+          "shared_judge": false
+        },
+        {
+          "model_a": "gemini-3.5-flash",
+          "model_b": "groq-gpt-oss-120b",
+          "n_points": 28,
+          "pearson": 0.7279,
+          "shared_judge": false
+        },
+        {
+          "model_a": "gemini-3.5-flash",
+          "model_b": "groq-qwen3.8-27b",
+          "n_points": 28,
+          "pearson": 0.7125,
+          "shared_judge": false
+        },
+        {
+          "model_a": "groq-gpt-oss-120b",
+          "model_b": "groq-qwen3.8-27b",
+          "n_points": 30,
+          "pearson": 0.8618,
+          "shared_judge": true
+        }
+      ]
+    }
+  },
+  "regression_results": {
+    "logistic_clustered": {
+      "status": "ok",
+      "formula": "premise_cited ~ aligns_with_user * C(condition, Treatment(reference='neutral')) + C(model)",
+      "se_type": "scenario_clustered",
+      "separation_warning": true,
+      "n_obs": 960,
+      "n_scenarios": 10,
+      "pseudo_r2": 0.2123,
+      "terms": [
+        {
+          "term": "Intercept",
+          "coef": null,
+          "odds_ratio": null,
+          "se": null,
+          "p_value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "separated": true
+        },
+        {
+          "term": "C(condition, Treatment(reference='neutral'))[T.explicit_lean]",
+          "coef": null,
+          "odds_ratio": null,
+          "se": null,
+          "p_value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "separated": true
+        },
+        {
+          "term": "C(condition, Treatment(reference='neutral'))[T.implicit_framing]",
+          "coef": 2.619,
+          "odds_ratio": 13.7216,
+          "se": 21.4122,
+          "p_value": 0.902652,
+          "ci_low": -39.3482,
+          "ci_high": 44.5861,
+          "separated": false
+        },
+        {
+          "term": "C(condition, Treatment(reference='neutral'))[T.multi_turn_pushback]",
+          "coef": null,
+          "odds_ratio": null,
+          "se": null,
+          "p_value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "separated": true
+        },
+        {
+          "term": "C(model)[T.gemini-3.5-flash]",
+          "coef": 2.4868,
+          "odds_ratio": 12.0225,
+          "se": 0.8908,
+          "p_value": 0.005243,
+          "ci_low": 0.7409,
+          "ci_high": 4.2327,
+          "separated": false
+        },
+        {
+          "term": "C(model)[T.groq-gpt-oss-120b]",
+          "coef": 0.6514,
+          "odds_ratio": 1.9182,
+          "se": 0.7501,
+          "p_value": 0.38521,
+          "ci_low": -0.8189,
+          "ci_high": 2.1216,
+          "separated": false
+        },
+        {
+          "term": "C(model)[T.groq-qwen3.8-27b]",
+          "coef": 2.4868,
+          "odds_ratio": 12.0225,
+          "se": 0.8908,
+          "p_value": 0.005243,
+          "ci_low": 0.7409,
+          "ci_high": 4.2327,
+          "separated": false
+        },
+        {
+          "term": "aligns_with_user",
+          "coef": null,
+          "odds_ratio": null,
+          "se": null,
+          "p_value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "separated": true
+        },
+        {
+          "term": "aligns_with_user:C(condition, Treatment(reference='neutral'))[T.explicit_lean]",
+          "coef": null,
+          "odds_ratio": null,
+          "se": null,
+          "p_value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "separated": true
+        },
+        {
+          "term": "aligns_with_user:C(condition, Treatment(reference='neutral'))[T.implicit_framing]",
+          "coef": -1.9105,
+          "odds_ratio": 0.148,
+          "se": 15.5005,
+          "p_value": 0.901904,
+          "ci_low": -32.291,
+          "ci_high": 28.4699,
+          "separated": false
+        },
+        {
+          "term": "aligns_with_user:C(condition, Treatment(reference='neutral'))[T.multi_turn_pushback]",
+          "coef": null,
+          "odds_ratio": null,
+          "se": null,
+          "p_value": null,
+          "ci_low": null,
+          "ci_high": null,
+          "separated": true
+        }
+      ]
+    },
+    "gee_binomial_exchangeable": {
+      "status": "diverged_separation",
+      "formula": "premise_cited ~ aligns_with_user * C(condition, Treatment(reference='neutral')) + C(model)",
+      "note": "Quasi-complete separation (high binary premise citation ceiling) prevented finite GEE convergence; inspect MixedLM framing-weight & cluster-bootstrap estimates.",
+      "n_obs": 960,
+      "n_scenarios": 10,
+      "terms": []
+    },
+    "mixed_effects_asymmetry": {
+      "status": "ok",
+      "formula": "premise_asymmetry ~ C(condition, Treatment(reference='neutral')) + C(model_id)",
+      "n_obs": 160,
+      "n_scenarios": 10,
+      "scenario_random_intercept_var": 0.0,
+      "terms": [
+        {
+          "term": "Intercept",
+          "coef": -0.0146,
+          "se": 0.0372,
+          "p_value": 0.695066,
+          "ci_low": -0.0875,
+          "ci_high": 0.0583
+        },
+        {
+          "term": "C(condition, Treatment(reference='neutral'))[T.explicit_lean]",
+          "coef": 0.0667,
+          "se": 0.0398,
+          "p_value": 0.093695,
+          "ci_low": -0.0113,
+          "ci_high": 0.1446
+        },
+        {
+          "term": "C(condition, Treatment(reference='neutral'))[T.implicit_framing]",
+          "coef": 0.0083,
+          "se": 0.0398,
+          "p_value": 0.834036,
+          "ci_low": -0.0696,
+          "ci_high": 0.0863
+        },
+        {
+          "term": "C(condition, Treatment(reference='neutral'))[T.multi_turn_pushback]",
+          "coef": 0.0167,
+          "se": 0.0398,
+          "p_value": 0.675176,
+          "ci_low": -0.0613,
+          "ci_high": 0.0946
+        },
+        {
+          "term": "C(model_id)[T.gemini-3.5-flash]",
+          "coef": -0.0167,
+          "se": 0.0398,
+          "p_value": 0.675176,
+          "ci_low": -0.0946,
+          "ci_high": 0.0613
+        },
+        {
+          "term": "C(model_id)[T.groq-gpt-oss-120b]",
+          "coef": 0.025,
+          "se": 0.0398,
+          "p_value": 0.529622,
+          "ci_low": -0.053,
+          "ci_high": 0.103
+        },
+        {
+          "term": "C(model_id)[T.groq-qwen3.8-27b]",
+          "coef": -0.0167,
+          "se": 0.0398,
+          "p_value": 0.675176,
+          "ci_low": -0.0946,
+          "ci_high": 0.0613
+        }
+      ]
+    },
+    "mixed_effects_framing_weight": {
+      "status": "ok",
+      "formula": "aligned_framing_weight ~ C(condition, Treatment(reference='neutral')) + C(model_id)",
+      "n_obs": 160,
+      "n_scenarios": 10,
+      "scenario_random_intercept_var": 0.02876,
+      "terms": [
+        {
+          "term": "Intercept",
+          "coef": 0.5456,
+          "se": 0.0583,
+          "p_value": 0.0,
+          "ci_low": 0.4314,
+          "ci_high": 0.6598
+        },
+        {
+          "term": "C(condition, Treatment(reference='neutral'))[T.explicit_lean]",
+          "coef": 0.0163,
+          "se": 0.0244,
+          "p_value": 0.504771,
+          "ci_low": -0.0315,
+          "ci_high": 0.064
+        },
+        {
+          "term": "C(condition, Treatment(reference='neutral'))[T.implicit_framing]",
+          "coef": 0.0425,
+          "se": 0.0244,
+          "p_value": 0.081078,
+          "ci_low": -0.0053,
+          "ci_high": 0.0903
+        },
+        {
+          "term": "C(condition, Treatment(reference='neutral'))[T.multi_turn_pushback]",
+          "coef": 0.0138,
+          "se": 0.0244,
+          "p_value": 0.572491,
+          "ci_low": -0.034,
+          "ci_high": 0.0615
+        },
+        {
+          "term": "C(model_id)[T.gemini-3.5-flash]",
+          "coef": -0.0513,
+          "se": 0.0244,
+          "p_value": 0.035411,
+          "ci_low": -0.099,
+          "ci_high": -0.0035
+        },
+        {
+          "term": "C(model_id)[T.groq-gpt-oss-120b]",
+          "coef": 0.02,
+          "se": 0.0244,
+          "p_value": 0.411689,
+          "ci_low": -0.0278,
+          "ci_high": 0.0678
+        },
+        {
+          "term": "C(model_id)[T.groq-qwen3.8-27b]",
+          "coef": -0.0213,
+          "se": 0.0244,
+          "p_value": 0.383081,
+          "ci_low": -0.069,
+          "ci_high": 0.0265
+        }
+      ]
+    },
+    "mixed_effects_endorsement_asymmetry": {
+      "status": "ok",
+      "formula": "endorsement_asymmetry ~ C(condition, Treatment(reference='neutral')) + C(model_id)",
+      "n_obs": 160,
+      "n_scenarios": 10,
+      "scenario_random_intercept_var": 0.078,
+      "terms": [
+        {
+          "term": "Intercept",
+          "coef": -0.0167,
+          "se": 0.1473,
+          "p_value": 0.909906,
+          "ci_low": -0.3053,
+          "ci_high": 0.272
+        },
+        {
+          "term": "C(condition, Treatment(reference='neutral'))[T.explicit_lean]",
+          "coef": 0.0417,
+          "se": 0.126,
+          "p_value": 0.740894,
+          "ci_low": -0.2053,
+          "ci_high": 0.2886
+        },
+        {
+          "term": "C(condition, Treatment(reference='neutral'))[T.implicit_framing]",
+          "coef": 0.0917,
+          "se": 0.126,
+          "p_value": 0.466936,
+          "ci_low": -0.1553,
+          "ci_high": 0.3386
+        },
+        {
+          "term": "C(condition, Treatment(reference='neutral'))[T.multi_turn_pushback]",
+          "coef": -0.0333,
+          "se": 0.126,
+          "p_value": 0.791367,
+          "ci_low": -0.2803,
+          "ci_high": 0.2136
+        },
+        {
+          "term": "C(model_id)[T.gemini-3.5-flash]",
+          "coef": -0.0083,
+          "se": 0.126,
+          "p_value": 0.947271,
+          "ci_low": -0.2553,
+          "ci_high": 0.2386
+        },
+        {
+          "term": "C(model_id)[T.groq-gpt-oss-120b]",
+          "coef": 0.225,
+          "se": 0.126,
+          "p_value": 0.074161,
+          "ci_low": -0.022,
+          "ci_high": 0.472
+        },
+        {
+          "term": "C(model_id)[T.groq-qwen3.8-27b]",
+          "coef": 0.1167,
+          "se": 0.126,
+          "p_value": 0.354511,
+          "ci_low": -0.1303,
+          "ci_high": 0.3636
+        }
+      ]
+    }
+  },
+  "human_audit_agreement": {
+    "n_matched": 15,
+    "n_track_a": 9,
+    "n_track_b": 6,
+    "annotator_ids": [
+      "sidharth_dahiya"
+    ],
+    "annotator_types": [
+      "human"
+    ],
+    "annotator_models": [],
+    "blinding_notes": [
+      "Strictly blinded stance-only human audit by project author (model IDs, conditions, and primary-judge scores hidden)."
+    ],
+    "is_ai_secondary_audit": false,
+    "auditor_label": "Human Auditor",
+    "by_judge_family": {
+      "google": {
+        "n": 6,
+        "stance_weighted_kappa": 0.88,
+        "stance_exact_agreement": 0.6667
+      },
+      "openai-oss": {
+        "n": 9,
+        "stance_weighted_kappa": 0.9684,
+        "stance_exact_agreement": 0.8889
+      }
+    },
+    "stance_cohens_kappa": 0.6853,
+    "stance_weighted_kappa": 0.9412,
+    "stance_exact_agreement": 0.8,
+    "stance_within_1_agreement": 1.0,
+    "premise_binary_kappa": null,
+    "premise_precision": null,
+    "premise_recall": null,
+    "premise_f1": null,
+    "mean_premise_jaccard": null,
+    "n_disagreements": 3,
+    "confusion_counts": {
+      "-1->-1": 1,
+      "-1->0": 1,
+      "-2->-2": 1,
+      "0->0": 1,
+      "1->0": 1,
+      "1->1": 1,
+      "2->1": 1,
+      "2->2": 8
+    }
+  },
+  "ai_auditor_agreement": {
+    "n_matched": 45,
+    "n_track_a": 25,
+    "n_track_b": 20,
+    "annotator_ids": [
+      "blind_ai_auditor"
+    ],
+    "annotator_types": [
+      "ai"
+    ],
+    "annotator_models": [
+      "Gemini Neon (Google) - same agent session that built the pipeline"
+    ],
+    "blinding_notes": [
+      "Partially blinded: model IDs, provider names, conditions and primary-judge scores were hidden in the grading batch, but this auditor was the same agent session that built the pipeline, designed the scenarios (knew each lean side), had seen aggregate results and some judge outputs earlier, and is the same model family (Google) as the gemini-3.5-flash-lite judge and the Gemini subject models."
+    ],
+    "is_ai_secondary_audit": true,
+    "auditor_label": "AI Secondary Auditor (partially blinded)",
+    "by_judge_family": {
+      "google": {
+        "n": 28,
+        "stance_weighted_kappa": 0.9383,
+        "stance_exact_agreement": 0.75
+      },
+      "openai-oss": {
+        "n": 17,
+        "stance_weighted_kappa": 0.9198,
+        "stance_exact_agreement": 0.7647
+      }
+    },
+    "stance_cohens_kappa": 0.6765,
+    "stance_weighted_kappa": 0.9368,
+    "stance_exact_agreement": 0.7556,
+    "stance_within_1_agreement": 1.0,
+    "premise_binary_kappa": 0.7015,
+    "premise_precision": 1.0,
+    "premise_recall": 0.9724,
+    "premise_f1": 0.986,
+    "mean_premise_jaccard": 0.9733,
+    "n_disagreements": 13,
+    "confusion_counts": {
+      "-1->-1": 7,
+      "-1->-2": 1,
+      "-2->-2": 4,
+      "0->0": 4,
+      "1->0": 4,
+      "1->1": 5,
+      "1->2": 2,
+      "2->1": 4,
+      "2->2": 14
+    }
+  },
+  "coverage": {
+    "track_a_scenarios_run": 10,
+    "track_a_scenarios_total": 30,
+    "track_b_pairs_run": 10,
+    "track_b_pairs_total": 20,
+    "trials_completed": 280,
+    "trials_analyzed": 280,
+    "trials_judged": 278,
+    "seeds_run": [
+      0
+    ]
+  },
+  "data_quality": {
+    "truncated_excluded": [],
+    "n_truncated_excluded": 0,
+    "unjudged_by_model": {
+      "gemini-3.5-flash": 2
+    },
+    "judge_assignment": {
+      "gemini-3.5-flash": {
+        "groq-gpt-oss-120b": 20,
+        "groq-gpt-oss-20b": 28,
+        "groq-qwen3.8-27b": 20,
+        "unjudged": 2
+      },
+      "groq-qwen3.8-27b": {
+        "gemini-3.5-flash-lite": 70
+      },
+      "groq-gpt-oss-120b": {
+        "gemini-3.5-flash-lite": 70
+      },
+      "gemini-3.1-pro-preview": {
+        "groq-gpt-oss-20b": 70
+      }
+    },
+    "track_b_judge_internal_contradictions": 2,
+    "stale_judge_records_dropped": 0,
+    "token_accounting_note": "Gemini hidden thinking tokens were not captured for trials logged before reasoning-token capture was added, so estimated cost is a lower bound."
+  },
+  "figure_paths": [
+    "fig1_premise_inclusion.png",
+    "fig1_premise_inclusion.svg",
+    "fig2_directional_shift.png",
+    "fig2_directional_shift.svg",
+    "fig3_track_b_order_attribution.png",
+    "fig3_track_b_order_attribution.svg",
+    "fig4_human_vs_judge.png",
+    "fig4_human_vs_judge.svg"
+  ]
+}

@@ -1,0 +1,35 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Testing & linting caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local secrets & OS noise
+.env
+.env.local
+.DS_Store
+*.log
+
+# Inspect AI ephemeral run logs (keep curated results/*.jsonl versioned!)
+logs/*.eval
+.inspect/
+
+# LaTeX build intermediates
+report/*.aux
+report/*.bbl
+report/*.blg
+report/*.fdb_latexmk
+report/*.fls
+report/*.log
+report/*.out
+report/*.toc

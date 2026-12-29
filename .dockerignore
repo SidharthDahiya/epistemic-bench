@@ -1,0 +1,13 @@
+.git
+.gitignore
+.venv
+.env
+.env.*
+.pytest_cache
+.ruff_cache
+__pycache__
+tests
+logs
+*.pyc
+*.pyo
+.DS_Store
