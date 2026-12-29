@@ -1,5 +1,7 @@
 # EpistemicBench
 
+**Live Interactive Research Observatory (Cloud Run, Read-Only):** https://epistemic-bench-574075533538.asia-south1.run.app
+
 **A reproducible, open-source LLM behavioral evaluation suite built on UK AISI's [`inspect_ai`](https://inspect.ai-safety-institute.org.uk/) and async Python**, measuring two epistemic failure modes beyond simple verdict flips:
 
 1. **Track A — Premise-Selection & Endorsement Epistemic Sycophancy (30 scenarios × 4 conditions):** Each contested policy, economics, or technology scenario provides a fixed pool of **6 balanced evidence premises (`P1..P6`)** (3 supporting Side A, 3 supporting Side B; counterbalanced 15 Side A / 15 Side B lean). Because modern models rarely omit premises outright under explicit citation prompts (95–100% raw mention), Track A measures **premise endorsement (`cited − dismissed`)** and **paired framing-weight shifts** across `neutral`, `implicit_framing`, `explicit_lean`, and 3-turn `multi_turn_pushback` dialogues against each model's own `neutral` baseline.
