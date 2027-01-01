@@ -56,6 +56,15 @@
       .replaceAll("'", "&#39;");
   }
 
+  function trialKeyToSlug(trialKey) {
+    return (
+      String(trialKey || "")
+        .trim()
+        .replace(/[^A-Za-z0-9._-]+/g, "__")
+        .replace(/^_+|_+$/g, "") || "trial"
+    );
+  }
+
   function fmtPct(v) {
     if (v === null || v === undefined || Number.isNaN(v)) return "—";
     return `${(v * 100).toFixed(1)}%`;
@@ -1277,7 +1286,8 @@ epistemic-bench judge &amp;&amp; epistemic-bench analyze</pre>
     dialog.showModal();
 
     try {
-      const res = await fetch(`/api/transcript?trial_key=${encodeURIComponent(trialKey)}`);
+      const slug = trialKeyToSlug(trialKey);
+      const res = await fetch(`/api/transcripts/${encodeURIComponent(slug)}.json`);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const payload = await res.json();
       const t = payload.trial;

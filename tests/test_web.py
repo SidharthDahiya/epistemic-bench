@@ -38,9 +38,44 @@ def test_explorer_populated_and_transcript_inspector(populated_test_workspace: B
     assert len(payload["disagreements"]) == 2
 
     first_key = payload["trials"][0]["trial_key"]
+    first_slug = payload["trials"][0]["transcript_slug"]
     detail = client.get("/api/transcript", params={"trial_key": first_key}).json()
     assert detail["trial"]["trial_key"] == first_key
     assert detail["judge"] is not None
+
+    slug_detail = client.get(f"/api/transcripts/{first_slug}.json").json()
+    assert slug_detail["trial"]["trial_key"] == first_key
+    assert slug_detail["transcript_slug"] == first_slug
+    assert slug_detail["judge"] is not None
+
+
+def test_static_site_builder_exports_lazy_transcripts(populated_test_workspace: BenchPaths) -> None:
+    import importlib.util
+    from pathlib import Path
+
+    run_analysis_pipeline(populated_test_workspace, n_bootstrap=100, generate_plots=False)
+    script_path = Path(__file__).resolve().parent.parent / "scripts" / "build_static_site.py"
+    spec = importlib.util.spec_from_file_location("build_static_site", script_path)
+    assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+
+    out_dir = populated_test_workspace.root / "dist"
+    stats = mod.build_static_site(populated_test_workspace.root, out_dir)
+    assert stats["transcript_files"] == 100
+    assert (out_dir / "index.html").is_file()
+    assert (out_dir / "404.html").is_file()
+    assert (out_dir / "health.json").is_file()
+    assert (out_dir / "api" / "explorer.json").is_file()
+    assert not (out_dir / "static" / "js" / "audit.js").exists()
+
+    explorer_data = json.loads((out_dir / "api" / "explorer.json").read_text(encoding="utf-8"))
+    assert explorer_data["readonly"] is True
+    first_slug = explorer_data["trials"][0]["transcript_slug"]
+    transcript_file = out_dir / "api" / "transcripts" / f"{first_slug}.json"
+    assert transcript_file.is_file()
+    transcript_data = json.loads(transcript_file.read_text(encoding="utf-8"))
+    assert transcript_data["trial"]["trial_key"] == explorer_data["trials"][0]["trial_key"]
 
 
 def test_audit_strict_blinding_and_submission(populated_test_workspace: BenchPaths) -> None:

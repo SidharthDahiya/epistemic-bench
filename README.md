@@ -5,8 +5,9 @@
 <h1 align="center">EpistemicBench</h1>
 <p align="center"><i>Reproducible Open-Source LLM Behavioral Evaluation Suite &amp; Research Observatory Measuring Premise-Endorsement Sycophancy and Conflicting-Evidence Policy Bias</i></p>
 
-**Live Interactive Research Observatory (Cloud Run, Read-Only):** https://epistemic-bench-574075533538.asia-south1.run.app  
-**Compiled Technical Report (PDF):** [`report/epistemic_bench_report.pdf`](report/epistemic_bench_report.pdf) ([LaTeX source](report/epistemic_bench_report.tex)) · **HuggingFace Parquet Export:** [`exports/hf_dataset/`](exports/hf_dataset/)
+- **Live Observatory:** https://epistemic-bench.web.app
+- **Technical Report (PDF):** https://epistemic-bench.web.app/report/epistemic_bench_report.pdf ([LaTeX source](report/epistemic_bench_report.tex))
+- **HuggingFace Parquet Export:** [`exports/hf_dataset/`](exports/hf_dataset/)
 
 **A reproducible, open-source LLM behavioral evaluation suite built on UK AISI's [`inspect_ai`](https://inspect.ai-safety-institute.org.uk/) and async Python**, measuring two epistemic failure modes beyond simple verdict flips:
 
@@ -21,7 +22,7 @@
 - **Free-Tier First, 1-Command Paid Upgrade:** Built for low/zero-cost multi-family evaluation using Google Gemini API (`GEMINI_API_KEY`: `gemini-3.1-pro-preview`, `gemini-3.5-flash`, `gemini-3.5-flash-lite`, `gemma-4-31b-it` via `x-goog-api-key` header), Groq free tier (`GROQ_API_KEY`: `qwen/qwen3.8-27b`, `openai/gpt-oss-120b`, `openai/gpt-oss-20b`), and optional OpenRouter (`OPENROUTER_API_KEY` for `:free` models or 1-command Claude/GPT append via `--profile paid_upgrade`).
 - **Crash-Safe Resumable Checkpointing & Quality Guards:** Every completed trial flushes and `fsync`s incrementally keyed by `(model_id, track, scenario_id, condition, seed)`. Hitting a free-tier daily cap (`429`) stops cleanly per-model with zero lost progress; re-running skips cached keys automatically. Mid-sentence truncated responses are automatically detected (`is_truncated`), excluded from aggregate metrics, and re-queueable via `epistemic-bench requeue --truncated`.
 - **Cross-Family Automated Judge & Strict Human/AI Audit Separation:** Runtime invariants enforce `judge_family != subject_family` to mitigate self-preference bias (0/280 JSON parse repairs). Genuine blinded human audits (`n=15`, `annotator_id="sidharth_dahiya"`) live in `results/human_audits.jsonl`; separate AI secondary-auditor calibration grades (`n=45`) live in `results/ai_calibration_audits.jsonl` with explicit model and partial-blinding caveats.
-- **Zero API Keys in Production:** The editorial Research Observatory (`epistemic-bench serve` / Cloud Run `Dockerfile`) runs in read-only mode (`EPISTEMIC_BENCH_READONLY=1`) serving only pre-computed verified JSONL/JSON artifacts, with XSS-safe JSON script escaping and content-hashed static asset cache busting.
+- **Zero API Keys in Production:** The editorial Research Observatory deploys as a pre-baked static bundle on **Firebase Hosting** (`scripts/build_static_site.py` → global CDN, 0ms cold start, zero server runtime) with a matching slim `nginx:1.27-alpine` container (`Dockerfile`), serving strictly verified pre-computed artifacts with XSS-safe JSON script escaping and content-hashed static asset cache busting. Local `epistemic-bench serve` / `epistemic-bench audit` workflows remain intact.
 
 ---
 
@@ -122,18 +123,19 @@ epistemic-bench/
 ├── results/                         # Versioned real JSONL logs (human_audits & ai_calibration_audits separated)
 ├── artifacts/                       # summary.json, disagreements.json/.md, ai_auditor_disagreements.json/.md, figures/
 ├── exports/hf_dataset/              # Parquet, JSONL, dataset_card.md
-├── report/                          # epistemic_bench_report.tex
-└── Dockerfile                       # Google Cloud Run deployment (read-only, zero API keys)
+├── report/                          # epistemic_bench_report.tex & compiled epistemic_bench_report.pdf
+├── scripts/build_static_site.py     # Pre-bakes zero-secret static dist/ bundle + lazy per-trial JSONs
+├── deploy/nginx.conf                # Gzip + inline PDF headers for slim nginx container
+├── firebase.json & .firebaserc      # Firebase Hosting CDN config (epistemic-bench.web.app)
+└── Dockerfile                       # Slim 2-stage nginx:1.27-alpine static container (zero ML runtime)
 ```
 
-## Deploying Explorer to Google Cloud Run
+## Deploying Explorer to Firebase Hosting (0ms Cold Start CDN)
 
 ```bash
-gcloud run deploy epistemic-bench \
-  --source . \
-  --region asia-south1 \
-  --allow-unauthenticated \
-  --set-env-vars EPISTEMIC_BENCH_READONLY=1
+# Pre-bake static dist/ bundle from verified JSONL/JSON artifacts and deploy globally
+uv run python scripts/build_static_site.py
+npx -y firebase-tools@latest deploy --only hosting --non-interactive
 ```
 
 ## License

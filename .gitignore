@@ -14,9 +14,10 @@ build/
 .coverage
 htmlcov/
 
-# Local secrets & OS noise
+# Local secrets, deploy caches & OS noise
 .env
 .env.local
+.firebase/
 .DS_Store
 *.log
 

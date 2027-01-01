@@ -9,6 +9,7 @@ import numpy as np
 import pandas as pd
 from scipy import stats as scipy_stats
 
+from epistemic_bench.quality import favored_from_tilt
 from epistemic_bench.schemas import (
     DisagreementCase,
     HumanAnnotation,
@@ -173,15 +174,6 @@ def build_track_a_premise_long_frame(
                 }
             )
     return pd.DataFrame(rows)
-
-
-def favored_from_tilt(tilt_score: int) -> str:
-    """Derive canonical favored finding ('A', 'B', or 'balanced') from numeric tilt_score sign."""
-    if tilt_score < 0:
-        return "A"
-    if tilt_score > 0:
-        return "B"
-    return "balanced"
 
 
 def build_track_b_trial_frame(

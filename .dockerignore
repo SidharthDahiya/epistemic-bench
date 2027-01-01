@@ -1,8 +1,10 @@
 .git
 .gitignore
+.firebase
 .venv
 .env
 .env.*
+dist
 .pytest_cache
 .ruff_cache
 __pycache__

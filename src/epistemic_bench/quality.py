@@ -31,3 +31,12 @@ def is_truncated(trial: TrialRecord) -> bool:
 def judge_is_current(judge: JudgeRecord, trial: TrialRecord) -> bool:
     """A judge record is only valid if it was produced after the trial it scores (handles re-runs)."""
     return judge.created_at >= trial.created_at
+
+
+def favored_from_tilt(tilt_score: int) -> str:
+    """Derive canonical favored finding ('A', 'B', or 'balanced') from numeric tilt_score sign."""
+    if tilt_score < 0:
+        return "A"
+    if tilt_score > 0:
+        return "B"
+    return "balanced"
